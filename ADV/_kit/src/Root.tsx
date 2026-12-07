@@ -1,6 +1,7 @@
 import React from 'react';
 import {HerDeen, HD_DURATION} from './demos/herdeen/HerDeen';
 import {Composition} from 'remotion';
+import {P2ID, P2ID_DURATION} from './demos/p2id/P2ID';
 import {loadFonts} from './kit/fonts';
 import {HaloScore} from './demos/HaloScore';
 import {PulseStory} from './demos/PulseStory';
@@ -69,6 +70,8 @@ export const Root: React.FC = () => (
     <Composition id="OonV7Wide" component={OonavaV7} width={1920} height={1080} fps={60} durationInFrames={OV7_DURATION} defaultProps={{mute: true}} />
     {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <Composition key={n} id={`OonHook${n}Tall`} component={HookShort} width={1080} height={1920} fps={60} durationInFrames={Math.round(hookTimes(n).dur * 60)} defaultProps={{n, mute: true}} />)}
     {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <Composition key={n + 10} id={`OonHook${n}Wide`} component={HookShort} width={1920} height={1080} fps={60} durationInFrames={Math.round(hookTimes(n).dur * 60)} defaultProps={{n, mute: true}} />)}
+    <Composition id="P2IDTall" component={P2ID} width={1080} height={1920} fps={60} durationInFrames={P2ID_DURATION} defaultProps={{mute: true}} />
+    <Composition id="P2IDWide" component={P2ID} width={1920} height={1080} fps={60} durationInFrames={P2ID_DURATION} defaultProps={{mute: true}} />
     <Composition id="HerDeen" component={HerDeen} width={1920} height={1080} fps={60} durationInFrames={HD_DURATION} defaultProps={{mute: true}} />
   </>
 );
