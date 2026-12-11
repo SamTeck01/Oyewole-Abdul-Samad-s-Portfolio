@@ -1,298 +1,324 @@
-// Pvium P2ID contest film. One continuous take: address pill -> @friend -> ID chips -> vault -> claim -> ZK check -> balance -> lockup.
+// Pvium P2ID contest film v2: beat-for-beat on the Phantom "BNB Chain is live" structure.
+// Black, Pvium blue, white. Snaps not fades. A white ID-tag buddy plays the ghost.
 import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {EASE, tw, prog} from '../../kit/core';
 
 const s = (x: number) => Math.round(x * 60);
-export const P2ID_DURATION = s(24);
-const BG = '#050508', BLUE = '#2B86C6', TEAL = '#277A96', INK = '#F4F7FA', MUTE = '#7C8796';
-const HEAD = '"Space Grotesk", sans-serif', BODY = '"DM Sans", sans-serif';
-const GLIDE = EASE.inOut;
+export const P2ID_DURATION = s(14.6);
+const BG = '#050508', BLUE = '#2B86C6', INK = '#FFFFFF', LINE = '#1C1C1C', GREY = '#3A3F47';
+const HEAD = '"Space Grotesk", sans-serif';
 
 const useU = () => {
   const {width: W, height: H} = useVideoConfig();
-  return {W, H, u: (Math.min(W, H) / 1080) * (H > W ? 1.3 : 1), tall: H > W};
+  const tall = H > W;
+  return {W, H, tall, u: tall ? (W / 1080) * 1.05 : H / 1080};
 };
+const inWin = (f: number, a: number, b: number) => f >= s(a) && f < s(b);
+const pop = (f: number, at: number, dur = 0.25) => prog(f, s(at), s(at + dur), EASE.back);
 
-/** dot grid that drifts slowly so the frame is never still */
-const Grid: React.FC = () => {
+/** 4-point sparkle: pops, spins a little, shrinks away */
+const Sparkle: React.FC<{x: number; y: number; at: number; size: number; color?: string}> = ({x, y, at, size, color = INK}) => {
   const f = useCurrentFrame();
-  const {u} = useU();
-  const g = 44 * u;
-  return <AbsoluteFill style={{backgroundImage: `radial-gradient(circle, rgba(255,255,255,.09) ${1.3 * u}px, transparent ${1.6 * u}px)`, backgroundSize: `${g}px ${g}px`, backgroundPosition: `${(f * 0.15) % g}px ${(f * 0.3) % g}px`}} />;
-};
-
-/** a word slam: rises from below with a spring, leaves upward */
-const Slam: React.FC<{text: string; at: number; out: number; size: number; color?: string; y: number}> = ({text, at, out, size, color = INK, y}) => {
-  const f = useCurrentFrame();
-  if (f < s(at) - 2 || f > s(out) + 14) return null;
-  const pin = prog(f, s(at), s(at) + 16, EASE.back);
-  const pout = prog(f, s(out), s(out) + 12, EASE.in);
+  const t = (f - s(at)) / s(0.5);
+  if (t < 0 || t > 1) return null;
+  const sc = t < 0.35 ? EASE.back(t / 0.35) : 1 - EASE.in((t - 0.35) / 0.65);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', overflow: 'hidden', height: size * 1.25}}>
-      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: size, letterSpacing: '-0.045em', color, lineHeight: 1.15,
-        transform: `translateY(${(1 - pin) * size * 1.2 - pout * size * 1.2}px)`}}>{text}</div>
-    </div>
+    <svg style={{position: 'absolute', left: x - size / 2, top: y - size / 2, transform: `scale(${sc}) rotate(${t * 45}deg)`}} width={size} height={size} viewBox="-50 -50 100 100">
+      <path d="M0 -50 C6 -6 6 -6 50 0 C6 6 6 6 0 50 C-6 6 -6 6 -50 0 C-6 -6 -6 -6 0 -50Z" fill={color} />
+    </svg>
   );
 };
+const Sparkles: React.FC<{at: number; cx: number; cy: number; r: number; size: number; color?: string}> = ({at, cx, cy, r, size, color}) => (
+  <>
+    {[[-1, -0.8, 0], [1.05, -0.6, 0.06], [-0.9, 0.7, 0.1], [0.85, 0.85, 0.04], [0.1, -1.1, 0.12]].map(([dx, dy, d], i) => (
+      <Sparkle key={i} x={cx + dx * r} y={cy + dy * r} at={at + d} size={size * (i % 2 ? 0.7 : 1)} color={color} />
+    ))}
+  </>
+);
 
-const ADDR = '0x7a3F9c1B4e8D2a6F0b5C9e3A1d7B4f2E8c6A9d1';
-const GLY = '!<>-_\\/[]{}=+*^?#0123456789abcdef';
-
-/** the one object that never cuts */
-const Hero: React.FC = () => {
+/** line grid with blue intersection dots (Phantom's yellow dots), optional halftone */
+const Grid: React.FC<{at: number; out: number}> = ({at, out}) => {
   const f = useCurrentFrame();
-  const {u, W, H, tall} = useU();
-  const cx = W / 2, cy = H / 2 + (tall ? 40 : 20) * u;
-  // phases
-  const shrink = prog(f, s(2.6), s(3.4), GLIDE); // address -> @friend
-  const split = prog(f, s(5.2), s(6.0), GLIDE); // @friend -> three chips
-  const merge = prog(f, s(8.0), s(8.8), GLIDE); // chips -> vault
-  const exit = prog(f, s(10.6), s(11.3), GLIDE); // vault drops for the claim screen
-  if (f > s(11.5) && f < s(14.6)) return null;
-
-  // address text: glitches 1.2 s - 2.6 s
-  const g = prog(f, s(1.2), s(2.6));
-  const shown = ADDR.split('').map((c, i) => {
-    const r = Math.abs(Math.sin(i * 12.9898 + Math.floor(f / 3) * 78.233)) % 1;
-    return r < g * 0.9 ? GLY[Math.floor(r * 997) % GLY.length] : c;
-  }).join('');
-  const jitter = g > 0 && shrink < 1 ? Math.sin(f * 2.1) * 6 * g * (1 - shrink) * u : 0;
-
-  const pillW = tw(shrink, [0, 1], [tall ? 760 : 1180, 420]) * u;
-  const pillH = 132 * u;
-  const chipDX = (tall ? 0 : 400) * u * split, chipDY = (tall ? 190 : 0) * u * split;
-  const chips = [
-    {label: 'ada@mail.com', icon: '✉'},
-    {label: '@friend', icon: '𝕏'},
-    {label: '+234 801 •••', icon: '☏'},
-  ];
-  const vaultS = 300 * u;
-  const opacity = 1 - exit;
-  const drop = exit * 420 * u;
-
-  if (merge > 0) {
-    // vault: rounded square with a dial, eyes peek like a little character
-    const sz = tw(merge, [0, 1], [pillH, vaultS]);
-    const r = tw(merge, [0, 1], [pillH / 2, 64 * u]);
-    const blink = (f % 150) > 140 ? 0.15 : 1;
-    const look = Math.sin(f / 30) * 10 * u;
-    const dial = prog(f, s(9.0), s(10.2), EASE.inOut) * 300;
-    return (
-      <div style={{position: 'absolute', left: cx - sz / 2, top: cy - sz / 2 + drop, width: sz, height: sz, borderRadius: r, background: `linear-gradient(160deg, ${BLUE}, ${TEAL})`, opacity,
-        boxShadow: `0 ${40 * u}px ${80 * u}px rgba(43,134,198,.25)`, transform: `scale(${1 + Math.sin(merge * Math.PI) * 0.08})`}}>
-        <div style={{position: 'absolute', left: '50%', top: '58%', width: sz * 0.38, height: sz * 0.38, marginLeft: -sz * 0.19, marginTop: -sz * 0.19, borderRadius: '50%',
-          border: `${10 * u}px solid rgba(255,255,255,.9)`, boxSizing: 'border-box', transform: `rotate(${dial}deg)`, opacity: prog(merge, 0.6, 1)}}>
-          <div style={{position: 'absolute', left: '50%', top: -4 * u, width: 10 * u, height: 30 * u, marginLeft: -5 * u, borderRadius: 5 * u, background: '#fff'}} />
-        </div>
-        {[-1, 1].map((k) => (
-          <div key={k} style={{position: 'absolute', left: sz / 2 + k * sz * 0.14 - 11 * u + look, top: sz * 0.22, width: 22 * u, height: 30 * u * blink, borderRadius: 11 * u, background: BG, opacity: prog(merge, 0.7, 1)}} />
-        ))}
-      </div>
-    );
+  const {W, H, u} = useU();
+  if (!inWin(f, at, out)) return null;
+  const g = 135 * u;
+  const p = prog(f, s(at), s(at + 0.3));
+  const dots: React.ReactNode[] = [];
+  const ox = (W / 2) % g, oy = (H / 2) % g;
+  for (let x = ox; x < W; x += g) for (let y = oy; y < H; y += g) {
+    const d = Math.hypot(x - W / 2, y - H / 2) / Math.hypot(W, H);
+    const k = prog(f, s(at) + d * 40, s(at) + d * 40 + 10, EASE.back);
+    dots.push(<div key={`${x}-${y}`} style={{position: 'absolute', left: x - 5 * u, top: y - 5 * u, width: 10 * u, height: 10 * u, borderRadius: 2 * u, background: BLUE, transform: `scale(${k})`}} />);
   }
-
-  if (split > 0) {
-    return (
-      <>
-        {chips.map((c, i) => {
-          const k = i - 1;
-          const appear = i === 1 ? 1 : prog(f, s(5.2) + i * 4, s(6.0) + i * 4, GLIDE);
-          const pull = tw(merge, [0, 1], [1, 0]);
-          const w = tw(appear, [0, 1], [pillH, tall ? 640 : 360]) * u / (tall ? 1 : 1);
-          const ww = i === 1 ? tw(split, [0, 1], [420 * u, (tall ? 640 : 360) * u]) : w;
-          const x = cx + k * chipDX * pull - ww / 2, y = cy + k * chipDY * pull - pillH / 2;
-          return (
-            <div key={i} style={{position: 'absolute', left: x, top: y, width: ww, height: pillH, borderRadius: pillH / 2, background: i === 1 ? BLUE : '#10151D',
-              border: `${2 * u}px solid ${i === 1 ? BLUE : 'rgba(255,255,255,.14)'}`, display: 'flex', alignItems: 'center', gap: 22 * u, padding: `0 ${40 * u}px`, boxSizing: 'border-box',
-              opacity: i === 1 ? 1 : Math.min(1, appear * 2), fontFamily: HEAD, fontWeight: 500, fontSize: 46 * u, color: INK, whiteSpace: 'nowrap', overflow: 'hidden'}}>
-              <span style={{fontSize: 44 * u, opacity: 0.85}}>{c.icon}</span>{c.label}
-            </div>
-          );
-        })}
-      </>
-    );
-  }
-
-  // pill: address -> @friend
-  const fill = shrink;
   return (
-    <div style={{position: 'absolute', left: cx - pillW / 2 + jitter, top: cy - pillH / 2, width: pillW, height: pillH, borderRadius: pillH / 2,
-      background: `rgba(43,134,198,${fill})`, border: `${2 * u}px solid ${fill > 0.5 ? BLUE : 'rgba(255,255,255,.16)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
-      overflow: 'hidden', transform: `scale(${tw(f, [s(0), s(0.5)], [0.6, 1], EASE.back)})`}}>
-      <div style={{position: 'absolute', fontFamily: '"JetBrains Mono", monospace', fontSize: (tall ? 34 : 40) * u, color: g > 0.3 ? '#FF6B6B' : MUTE, letterSpacing: '0.02em',
-        opacity: 1 - prog(shrink, 0, 0.5), transform: `scaleX(${1 - shrink * 0.6})`, whiteSpace: 'nowrap'}}>{tall ? shown.slice(0, 22) + '…' : shown}</div>
-      <div style={{position: 'absolute', fontFamily: HEAD, fontWeight: 700, fontSize: 64 * u, color: '#fff', letterSpacing: '-0.03em',
-        opacity: prog(shrink, 0.5, 1), transform: `translateY(${(1 - prog(shrink, 0.4, 1, EASE.back)) * 40 * u}px)`}}>@friend</div>
-    </div>
-  );
-};
-
-/** circle-mask reveal of the real Pvium screen, cursor taps Claim */
-const Claim: React.FC = () => {
-  const f = useCurrentFrame();
-  const {u, W, H, tall} = useU();
-  if (f < s(10.9) || f > s(15.2)) return null;
-  const open = prog(f, s(10.9), s(11.6), GLIDE);
-  const close = prog(f, s(14.3), s(15.0), GLIDE);
-  const R = Math.hypot(W, H) * (open - close * 0.999);
-  const sc = (tall ? 0.9 : 0.95) * u;
-  const press = tw(f, [s(13.2), s(13.3), s(13.45)], [1, 0.93, 1]);
-  const curX = tw(f, [s(11.9), s(13.1)], [W * 0.85, W / 2 + 300 * sc], GLIDE);
-  const curY = tw(f, [s(11.9), s(13.1)], [H * 0.95, H / 2 + 330 * sc], GLIDE);
-  const done = f > s(13.3);
-  return (
-    <AbsoluteFill style={{clipPath: `circle(${R}px at 50% 55%)`, background: '#0A0F16'}}>
-      <div style={{position: 'absolute', left: W / 2, top: H / 2, transform: `translate(-50%,-50%) scale(${sc * tw(f, [s(10.9), s(14.3)], [1.06, 1])})`}}>
-        <div style={{position: 'relative', width: 910, height: 760}}>
-          <Img src={staticFile('p2id/quick.png')} style={{width: 910, height: 760, borderRadius: 24, display: 'block'}} />
-          {/* claim card laid over the real form */}
-          <div style={{position: 'absolute', left: 32, right: 32, top: 190, height: 470, borderRadius: 20, background: '#0D131B', border: '1.5px solid rgba(43,134,198,.6)',
-            padding: 44, boxSizing: 'border-box', fontFamily: BODY, color: INK}}>
-            <div style={{fontFamily: HEAD, fontSize: 30, fontWeight: 700}}>You have a payout waiting</div>
-            <div style={{fontSize: 22, color: MUTE, marginTop: 10}}>Sent to @friend on X · Base</div>
-            <div style={{fontFamily: HEAD, fontSize: 96, fontWeight: 700, letterSpacing: '-0.04em', marginTop: 34}}>$50.00 <span style={{fontSize: 34, color: MUTE}}>USDC</span></div>
-            <div style={{position: 'absolute', right: 44, bottom: 44, padding: '22px 48px', borderRadius: 14, background: done ? '#1F9D6B' : BLUE, fontSize: 30, fontWeight: 600,
-              transform: `scale(${press})`}}>{done ? 'Verifying…' : 'Sign in with X to claim'}</div>
-          </div>
-        </div>
-      </div>
-      {f < s(13.8) && (
-        <svg style={{position: 'absolute', left: curX, top: curY}} width={46 * u} height={46 * u} viewBox="0 0 24 24">
-          <path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#000" strokeWidth={1.3} strokeLinejoin="round" />
-        </svg>
-      )}
+    <AbsoluteFill style={{opacity: p}}>
+      <AbsoluteFill style={{backgroundImage: `linear-gradient(${LINE} ${2 * u}px, transparent ${2 * u}px), linear-gradient(90deg, ${LINE} ${2 * u}px, transparent ${2 * u}px)`,
+        backgroundSize: `${g}px ${g}px`, backgroundPosition: `${ox - u}px ${oy - u}px`}} />
+      {dots}
     </AbsoluteFill>
   );
 };
 
-/** ZK proof: ring of dots fills, becomes a check */
-const Proof: React.FC = () => {
+type Mood = 'dots' | 'happy' | 'squint' | 'blue';
+/** the ID-tag buddy: white dome with a lanyard punch hole and two eyes */
+const Buddy: React.FC<{x: number; y: number; size: number; rot?: number; mood?: Mood; blink?: boolean; look?: number}> = ({x, y, size, rot = 0, mood = 'dots', blink, look = 0}) => {
   const f = useCurrentFrame();
-  const {u, W, H} = useU();
-  if (f < s(14.4) || f > s(17.6)) return null;
-  const n = 24, fillP = prog(f, s(14.6), s(15.9), EASE.inOut);
-  const toCheck = prog(f, s(15.9), s(16.5), GLIDE);
-  const leave = prog(f, s(17.0), s(17.5), EASE.in);
-  const R = 150 * u;
+  const w = size, h = size * 1.12;
+  const closed = blink && f % 110 > 103;
+  const eye = (ex: number) => {
+    const cx = w * ex + look * w * 0.05, cy = h * 0.5;
+    if (mood === 'happy') return <path d={`M${cx - w * 0.07} ${cy + w * 0.03} L${cx} ${cy - w * 0.05} L${cx + w * 0.07} ${cy + w * 0.03}`} stroke={BG} strokeWidth={w * 0.045} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+    if (mood === 'squint') return <rect x={cx - w * 0.07} y={cy - w * 0.018} width={w * 0.14} height={w * 0.036} rx={w * 0.018} fill={BG} />;
+    const c = mood === 'blue' ? BLUE : BG;
+    return <ellipse cx={cx} cy={cy} rx={w * 0.045} ry={closed ? w * 0.008 : w * 0.075} fill={c} />;
+  };
   return (
-    <AbsoluteFill style={{opacity: 1 - leave}}>
-      {Array.from({length: n}).map((_, i) => {
-        const a = (i / n) * Math.PI * 2 - Math.PI / 2 + f / 90;
-        const on = i / n < fillP;
-        const rr = R * (1 - toCheck);
-        return <div key={i} style={{position: 'absolute', left: W / 2 + Math.cos(a) * rr - 9 * u, top: H / 2 + Math.sin(a) * rr - 9 * u, width: 18 * u, height: 18 * u, borderRadius: '50%',
-          background: on ? BLUE : 'rgba(255,255,255,.18)', opacity: 1 - toCheck}} />;
-      })}
-      <svg style={{position: 'absolute', left: W / 2 - 110 * u, top: H / 2 - 110 * u}} width={220 * u} height={220 * u} viewBox="0 0 100 100">
-        <circle cx={50} cy={50} r={46} fill={BLUE} transform={`scale(${toCheck})`} style={{transformOrigin: '50px 50px'}} />
-        <path d="M30 52 L44 65 L71 37" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={70} strokeDashoffset={70 * (1 - prog(f, s(16.2), s(16.7), GLIDE))} />
-      </svg>
-    </AbsoluteFill>
+    <svg style={{position: 'absolute', left: x - w / 2, top: y - h / 2, transform: `rotate(${rot}deg)`, overflow: 'visible'}} width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
+      <path d={`M0 ${h * 0.5} A${w / 2} ${h * 0.5} 0 0 1 ${w} ${h * 0.5} L${w} ${h * 0.92} Q${w} ${h} ${w * 0.92} ${h} L${w * 0.08} ${h} Q0 ${h} 0 ${h * 0.92}Z`} fill={INK} />
+      <rect x={w * 0.4} y={h * 0.13} width={w * 0.2} height={w * 0.06} rx={w * 0.03} fill={BG} />
+      {eye(0.36)}{eye(0.64)}
+    </svg>
   );
 };
 
-/** coins stream into the balance, counter rolls by whole values */
-const Balance: React.FC = () => {
+/** text that snaps in (scale 0.85 -> 1 with overshoot), never fades */
+const Snap: React.FC<{text: React.ReactNode; at: number; out: number; size: number; color?: string; y: number; spacing?: number; weight?: number}> = ({text, at, out, size, color = BLUE, y, spacing = -0.04, weight = 500}) => {
   const f = useCurrentFrame();
-  const {u, W, H, tall} = useU();
-  if (f < s(17.2) || f > s(20.4)) return null;
-  const inP = prog(f, s(17.2), s(17.7), EASE.back);
-  const v = Math.round(tw(f, [s(17.6), s(18.9)], [0, 50], EASE.out));
-  const leave = prog(f, s(19.9), s(20.3), EASE.in);
+  if (!inWin(f, at, out)) return null;
+  const k = tw(f, [s(at), s(at) + 7], [0.82, 1], EASE.back);
   return (
-    <AbsoluteFill style={{opacity: 1 - leave}}>
-      {Array.from({length: 9}).map((_, i) => {
-        const t0 = s(17.4) + i * 5;
-        const p = prog(f, t0, t0 + 26, EASE.in);
-        if (p <= 0 || p >= 1) return null;
-        const sx = W / 2 + (i - 4) * 90 * u, sy = H * 0.12;
-        return <div key={i} style={{position: 'absolute', left: tw(p, [0, 1], [sx, W / 2]) - 26 * u, top: tw(p, [0, 1], [sy, H / 2]) - 26 * u, width: 52 * u, height: 52 * u, borderRadius: '50%',
-          background: `radial-gradient(circle at 35% 30%, #6FC3FF, ${BLUE})`, border: `${3 * u}px solid rgba(255,255,255,.6)`, fontFamily: HEAD, fontWeight: 700, fontSize: 26 * u, color: '#fff',
-          display: 'flex', alignItems: 'center', justifyContent: 'center'}}>$</div>;
-      })}
-      <div style={{position: 'absolute', left: 0, right: 0, top: H / 2 - 130 * u, textAlign: 'center', transform: `scale(${0.7 + inP * 0.3})`, opacity: inP}}>
-        <div style={{fontFamily: BODY, fontSize: 34 * u, color: MUTE}}>@friend's wallet</div>
-        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 190 * u, letterSpacing: '-0.05em', color: INK, lineHeight: 1}}>${v}.00</div>
-      </div>
-    </AbsoluteFill>
+    <div style={{position: 'absolute', left: 0, right: 0, top: y - size * 0.6, textAlign: 'center', fontFamily: HEAD, fontWeight: weight, fontSize: size,
+      letterSpacing: `${spacing}em`, color, lineHeight: 1.2, transform: `scale(${k})`, whiteSpace: 'nowrap'}}>{text}</div>
   );
 };
 
-/** diagonal blue wipe with the line, then lockup */
-const Close: React.FC = () => {
+/** 0.1 - 1.85: grey toggle snaps on to Pvium blue, sparkles, then becomes the buddy */
+const Toggle: React.FC = () => {
   const f = useCurrentFrame();
-  const {u, W, H, tall} = useU();
-  if (f < s(19.9)) return null;
-  const wipe = prog(f, s(19.9), s(20.5), EASE.inOut);
-  const back = prog(f, s(22.0), s(22.6), EASE.inOut);
-  const d = Math.hypot(W, H);
-  const size = (tall ? 150 : 140) * u;
-  return (
-    <AbsoluteFill>
-      <div style={{position: 'absolute', left: W / 2 - d, top: H / 2 - d, width: d * 2, height: d * 2, background: BLUE,
-        transform: `rotate(-24deg) translateX(${(1 - wipe) * d * 2 + back * d * 2}px)`}} />
-      {back < 1 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: H / 2 - size * (tall ? 1.9 : 0.62), opacity: 1 - back}}>
-          {tall ? (
-            ['Pay', 'the', 'ID.'].map((w, i) => (
-              <Slam key={w} text={w} at={20.35 + i * 0.22} out={21.9} size={size * 1.1} y={i * size * 1.25} color="#fff" />
-            ))
-          ) : (
-            <Slam text="Pay the ID." at={20.35} out={21.9} size={size} y={0} color="#fff" />
-          )}
-        </div>
-      )}
-      {f > s(22.2) && <Lockup />}
-    </AbsoluteFill>
-  );
-};
-
-const Lockup: React.FC = () => {
-  const f = useCurrentFrame();
-  const {u, W, H} = useU();
-  const a = prog(f, s(22.3), s(22.9), EASE.back);
-  const b = prog(f, s(22.7), s(23.2));
-  return (
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 26 * u, transform: `scale(${0.8 + a * 0.2})`, opacity: a}}>
-        <Img src={staticFile('p2id/mark.png')} style={{height: 120 * u}} />
-        <div style={{fontFamily: BODY, fontWeight: 500, fontSize: 112 * u, color: INK, letterSpacing: '-0.03em'}}>pvium</div>
-      </div>
-      <div style={{marginTop: 34 * u, fontFamily: HEAD, fontWeight: 500, fontSize: 40 * u, color: MUTE, opacity: b, transform: `translateY(${(1 - b) * 20 * u}px)`}}>
-        P2ID · Base · BNB Chain
-      </div>
-      <div style={{marginTop: 26 * u, fontFamily: HEAD, fontWeight: 700, fontSize: 44 * u, color: BLUE, opacity: b}}>#P2IDbyPvium</div>
-    </AbsoluteFill>
-  );
-};
-
-/** words that ride along with the hero */
-const Words: React.FC = () => {
-  const {u, H, tall} = useU();
-  const sz = (tall ? 84 : 92) * u;
-  const y = H / 2 - (tall ? 330 : 300) * u;
+  const {W, H, u} = useU();
+  if (!inWin(f, 0.1, 1.9)) return null;
+  const inP = pop(f, 0.1, 0.3);
+  const on = prog(f, s(0.63), s(0.75), EASE.out);
+  const out = prog(f, s(1.6), s(1.85), EASE.in);
+  const w = 330 * u, h = 180 * u;
+  const col = on > 0.5 ? BLUE : GREY;
   return (
     <>
-      <Slam text="Send $50 to…" at={0.25} out={2.5} size={sz} y={y} />
-      <Slam text="a name." at={3.1} out={5.0} size={sz} y={y} color={BLUE} />
-      <Slam text="Email. X. Phone." at={5.6} out={7.8} size={sz} y={y} />
-      <Slam text="It waits in a vault." at={8.4} out={10.5} size={sz * 0.9} y={y} />
-      <Slam text="They prove it's them." at={14.5} out={16.9} size={sz * 0.85} y={y} />
-      <Slam text="Zero knowledge. Zero address." at={16.6} out={17.2} size={sz * 0.6} y={H / 2 + (tall ? 260 : 190) * u} color={MUTE} />
+      <div style={{position: 'absolute', left: W / 2 - w / 2, top: H / 2 - h / 2, width: w, height: h, borderRadius: h, background: col,
+        transform: `scale(${inP * (1 - out) * (1 + Math.sin(on * Math.PI) * 0.06)})`}}>
+        <div style={{position: 'absolute', top: 16 * u, left: 16 * u + on * (w - h), width: h - 32 * u, height: h - 32 * u, borderRadius: '50%', background: INK}} />
+      </div>
+      <Sparkles at={0.88} cx={W / 2} cy={H / 2} r={260 * u} size={70 * u} color={BLUE} />
     </>
   );
 };
 
+/** 1.85 - 6.0: buddy spin-pops, drops to peek, the address wakes up as a name */
+const Hello: React.FC = () => {
+  const f = useCurrentFrame();
+  const {W, H, u, tall} = useU();
+  if (!inWin(f, 1.85, 6.0)) return null;
+  const spin = prog(f, s(1.88), s(2.13), EASE.back);
+  const drop = prog(f, s(2.2), s(2.45), EASE.inOut);
+  const big = 300 * u;
+  const by = tw(drop, [0, 1], [H / 2, H - big * 0.42]);
+  const mood: Mood = f < s(2.38) ? 'dots' : f < s(3.75) ? 'squint' : 'happy';
+  // edge buddies tumble in from the sides at 2.6
+  const t1 = prog(f, s(2.6), s(3.0), EASE.back), t2 = prog(f, s(2.75), s(3.15), EASE.back);
+  const ty = tall ? H * 0.22 : H * 0.2;
+  const sz = (tall ? 175 : 200) * u;
+  const widen = prog(f, s(3.5), s(3.7), EASE.out);
+  const shake = f >= s(3.5) && f < s(3.75) ? Math.sin(f * 3) * 4 * u : 0;
+  return (
+    <>
+      <Grid at={2.25} out={6.0} />
+      <Buddy x={-140 * u + t1 * 270 * u} y={ty} size={220 * u} rot={tw(t1, [0, 1], [-200, 28])} mood={mood === 'squint' ? 'dots' : mood} blink />
+      <Buddy x={W + 140 * u - t2 * 270 * u} y={H - ty} size={220 * u} rot={tw(t2, [0, 1], [200, -28])} mood={mood === 'squint' ? 'dots' : mood} blink />
+      <Buddy x={W / 2} y={by} size={big * spin} rot={(1 - spin) * -320} mood={mood} blink look={Math.sin(f / 20)} />
+      <div style={{transform: `translateX(${shake}px)`}}>
+        <Snap text="0x7a3F…9c1B" at={2.38} out={3.75} size={sz} y={H / 2 - 40 * u} spacing={-0.04 + widen * 0.12} />
+      </div>
+      <Snap text="@friend" at={3.75} out={4.85} size={sz * 1.15} y={H / 2 - 40 * u} weight={700} />
+      <Snap text={tall ? <>email · X<br />· phone</> : 'email · X · phone'} at={4.85} out={6.0} size={sz * (tall ? 0.9 : 0.82)} y={H / 2 - (tall ? 110 : 40) * u} weight={700} color={INK} />
+      <Sparkles at={3.78} cx={W / 2} cy={H / 2 - 40 * u} r={(tall ? 420 : 520) * u} size={80 * u} color={BLUE} />
+      <Sparkles at={4.9} cx={W / 2} cy={H / 2 - 40 * u} r={(tall ? 440 : 640) * u} size={64 * u} />
+    </>
+  );
+};
+
+const flowerPath = (r: number) => {
+  let d = '';
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+    d += `M0 0 C${Math.cos(a - 0.6) * r * 1.3} ${Math.sin(a - 0.6) * r * 1.3} ${Math.cos(a + 0.6) * r * 1.3} ${Math.sin(a + 0.6) * r * 1.3} 0 0Z `;
+  }
+  return d;
+};
+const Flower: React.FC<{size: number; color: string; rot: number; x: number; y: number}> = ({size, color, rot, x, y}) => (
+  <svg style={{position: 'absolute', left: x - size, top: y - size, transform: `rotate(${rot}deg)`}} width={size * 2} height={size * 2} viewBox={`${-size} ${-size} ${size * 2} ${size * 2}`}>
+    <path d={flowerPath(size)} fill={color} />
+  </svg>
+);
+
+/** origami triangle planes, gradient blue, sweeping through */
+const Planes: React.FC<{at: number; out: number}> = ({at, out}) => {
+  const f = useCurrentFrame();
+  const {W, H} = useU();
+  if (!inWin(f, at, out)) return null;
+  const p = prog(f, s(at), s(out), EASE.inOut);
+  const tris = [
+    {pts: [[0, 0], [1, 0.45], [0, 0.9]], d: [-1, -0.3]},
+    {pts: [[1, 0.1], [0.15, 0.55], [1, 1]], d: [1, 0.2]},
+    {pts: [[0.2, 1], [0.6, 0.3], [0.95, 1]], d: [0.2, 1]},
+  ];
+  return (
+    <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
+      <defs>
+        <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7CC4F2" /><stop offset=".55" stopColor={BLUE} /><stop offset="1" stopColor="#0E3D63" /></linearGradient>
+      </defs>
+      {tris.map((t, i) => {
+        const k = tw(p, [i * 0.12, 0.45 + i * 0.12], [0, 1], EASE.out);
+        const o = tw(p, [0.65, 1], [0, 1], EASE.in);
+        const pts = t.pts.map(([x, y]) => `${x * W + t.d[0] * (1 - k + o) * W * 0.9},${y * H + t.d[1] * (1 - k + o) * H * 0.9}`).join(' ');
+        return <polygon key={i} points={pts} fill="url(#pl)" opacity={0.55 + i * 0.15} />;
+      })}
+    </svg>
+  );
+};
+
+/** 6.0 - 9.3: black, flower, blue flood, "Pay the ID." */
+const PayTheID: React.FC = () => {
+  const f = useCurrentFrame();
+  const {W, H, u, tall} = useU();
+  if (!inWin(f, 6.0, 9.3)) return null;
+  const R = Math.hypot(W, H);
+  const fl = pop(f, 6.25, 0.18);
+  const flood = prog(f, s(6.38), s(6.6), EASE.out);
+  const blob = pop(f, 6.5, 0.22);
+  const bow = prog(f, s(8.6), s(9.0), EASE.in);
+  const sz = (tall ? 200 : 210) * u;
+  const word = (t: string, at: number, dy: number) => f >= s(at) && (
+    <div style={{position: 'absolute', left: 0, right: 0, top: H / 2 + dy - sz * 0.62, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: sz, letterSpacing: '-0.05em', color: INK,
+      transform: `scale(${tw(f, [s(at), s(at) + 7], [1.25, 1], EASE.out)})`}}>{t}</div>
+  );
+  const lines = tall ? [['Pay', 6.5, -sz * 1.05], ['the', 7.25, 0], ['ID.', 7.88, sz * 1.05]] : [['Pay', 6.5, -sz * 0.55], ['the', 7.25, -sz * 0.55], ['ID.', 7.88, sz * 0.55]];
+  return (
+    <AbsoluteFill style={{background: f >= s(6.38) ? BLUE : BG, clipPath: bow > 0 ? `polygon(0 ${bow * 50}%, 50% 50%, 0 ${100 - bow * 50}%, 0 100%, 100% 100%, 100% ${100 - bow * 50}%, 50% 50%, 100% ${bow * 50}%, 100% 0, 0 0)` : undefined}}>
+      {f < s(6.38) && <Flower size={240 * u * fl} color={INK} rot={fl * 40} x={W / 2} y={H / 2} />}
+      {f >= s(6.38) && <Flower size={(240 + flood * R) * u} color={BG} rot={40 + flood * 30} x={W / 2} y={H / 2} />}
+      {f >= s(6.38) && <div style={{position: 'absolute', left: W / 2, top: H / 2, width: R * 1.2 * flood, height: R * 1.2 * flood, marginLeft: -R * 0.6 * flood, marginTop: -R * 0.6 * flood, borderRadius: '50%', background: BLUE}} />}
+      {f >= s(6.5) && <div style={{position: 'absolute', left: W / 2 - 520 * u * blob, top: H / 2 - 420 * u * blob, width: 1040 * u * blob, height: 840 * u * blob, borderRadius: '46% 54% 42% 58% / 52% 44% 56% 48%', background: BG, transform: `rotate(${(f - s(6.5)) * 0.25}deg)`}} />}
+      <Planes at={6.63} out={7.3} />
+      {tall ? lines.map(([t, at, dy]) => <React.Fragment key={t as string}>{word(t as string, at as number, dy as number)}</React.Fragment>) : (
+        <>
+          {f >= s(6.5) && <div style={{position: 'absolute', left: 0, right: 0, top: H / 2 - sz * 1.2, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: sz, letterSpacing: '-0.05em', color: INK}}>
+            Pay{f >= s(7.25) ? ' the' : ''}
+          </div>}
+          {word('ID.', 7.88, sz * 0.55)}
+        </>
+      )}
+      <Sparkles at={7.9} cx={W / 2} cy={H / 2} r={(tall ? 420 : 600) * u} size={70 * u} />
+    </AbsoluteFill>
+  );
+};
+
+/** halftone blocks for the scan scene */
+const Halftone: React.FC<{at: number}> = ({at}) => {
+  const f = useCurrentFrame();
+  const {W, H, u} = useU();
+  const p = prog(f, s(at), s(at + 0.3));
+  const g = 26 * u;
+  const blocks = [[0.02, 0.05, 0.3, 0.22], [0.68, 0.7, 0.3, 0.26], [0.7, 0.04, 0.26, 0.14], [0.04, 0.74, 0.22, 0.2]];
+  return (
+    <>
+      {blocks.map(([x, y, w, h], i) => (
+        <div key={i} style={{position: 'absolute', left: x * W, top: y * H, width: w * W * p, height: h * H,
+          backgroundImage: `radial-gradient(circle, ${i % 2 ? BLUE : '#2a2f36'} ${4 * u}px, transparent ${5 * u}px)`, backgroundSize: `${g}px ${g}px`}} />
+      ))}
+    </>
+  );
+};
+
+/** 9.2 - 12.15: buddy peeks with blue eyes, ZK scan beams sweep, then mirrored cones sender <-> @friend */
+const LaserEyes: React.FC = () => {
+  const f = useCurrentFrame();
+  const {W, H, u, tall} = useU();
+  if (!inWin(f, 9.2, 12.15)) return null;
+  const peek = prog(f, s(9.25), s(9.55), EASE.back);
+  const swipe = prog(f, s(9.63), s(9.78), EASE.inOut);
+  const bsz = 360 * u;
+  const bx = W / 2, by = H - bsz * 0.15 * peek - bsz * 0.05 - (H * 0.18) * swipe;
+  const ang = tw(f, [s(9.75), s(11.1)], [-95, -35], EASE.inOut);
+  const beamOn = inWin(f, 9.75, 11.2);
+  const cones = prog(f, s(11.25), s(11.5), EASE.out);
+  const proof = f >= s(10.2) ? pop(f, 10.2, 0.2) : 0;
+  const eyeY = by - bsz * 0.56 * 0.0;
+  const len = Math.hypot(W, H) * 1.2;
+  return (
+    <AbsoluteFill style={{background: BG}}>
+      <Halftone at={9.2} />
+      {f < s(11.25) && (
+        <>
+          {beamOn && [-0.14, 0.14].map((ex, i) => (
+            <div key={i} style={{position: 'absolute', left: bx + ex * bsz, top: eyeY, width: len, height: 26 * u, marginTop: -13 * u, transformOrigin: '0 50%',
+              transform: `rotate(${ang}deg)`, background: `linear-gradient(90deg, ${INK}, ${BLUE} 25%, rgba(43,134,198,0))`, borderRadius: 13 * u}} />
+          ))}
+          <Buddy x={bx} y={by} size={bsz} mood="blue" look={Math.sin(f / 18) * 0.5} />
+          {f >= s(10.2) && (
+            <div style={{position: 'absolute', left: 0, right: 0, top: H * (tall ? 0.24 : 0.16), textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: (tall ? 150 : 170) * u, letterSpacing: '-0.04em', color: INK, transform: `scale(${proof})`}}>
+              ZK proof <span style={{color: BLUE}}>✓</span>
+            </div>
+          )}
+        </>
+      )}
+      {f >= s(11.25) && (
+        <>
+          {[-1, 1].map((side) => (
+            <svg key={side} style={{position: 'absolute', inset: 0}} width={W} height={H}>
+              <polygon points={`${W / 2},${H / 2} ${W / 2 + side * W * 0.55 * cones},${H / 2 - H * 0.32 * cones} ${W / 2 + side * W * 0.55 * cones},${H / 2 + H * 0.32 * cones}`} fill={side < 0 ? '#14324A' : BLUE} />
+            </svg>
+          ))}
+          <div style={{position: 'absolute', left: 0, width: W / 2, top: H / 2 - 50 * u, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 120 * u, color: INK, opacity: cones > 0.6 ? 1 : 0}}>you</div>
+          <div style={{position: 'absolute', left: W / 2, width: W / 2, top: H / 2 - 50 * u, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 120 * u, color: BG, opacity: cones > 0.6 ? 1 : 0}}>@friend</div>
+          <Buddy x={W / 2} y={H / 2} size={150 * u * pop(f, 11.3, 0.2)} mood="happy" />
+        </>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/** 12.38+: lockup "P2ID × [mark] pvium" types on, then the hashtag */
+const Lockup: React.FC = () => {
+  const f = useCurrentFrame();
+  const {W, H, u, tall} = useU();
+  if (f < s(12.3)) return null;
+  const sz = (tall ? 128 : 200) * u;
+  const full = 'P2ID × ';
+  const n = Math.min(full.length, Math.floor((f - s(12.38)) / 3));
+  const mark = pop(f, 12.75, 0.2);
+  const pv = 'pvium';
+  const m = Math.max(0, Math.min(pv.length, Math.floor((f - s(12.85)) / 3)));
+  const tag = f >= s(13.4);
+  return (
+    <AbsoluteFill style={{background: BG, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 40 * u}}>
+      <div style={{display: 'flex', alignItems: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: sz, letterSpacing: '-0.04em', color: INK, height: sz * 1.3, flexWrap: 'nowrap', justifyContent: 'center'}}>
+        <span>{full.slice(0, n).replace('×', '')}{n >= 6 && <span style={{color: BLUE, fontWeight: 500}}>×</span>}&nbsp;</span>
+        <Img src={staticFile('p2id/mark.png')} style={{height: sz * 0.95, marginRight: sz * 0.15, transform: `scale(${mark})`}} />
+        <span>{pv.slice(0, m)}</span>
+      </div>
+      {tag && <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: sz * 0.5, color: BLUE, transform: `scale(${pop(f, 13.4, 0.2)})`}}>#P2IDbyPvium</div>}
+    </AbsoluteFill>
+  );
+};
+
 export const P2ID: React.FC<{mute?: boolean}> = ({mute}) => (
-  <AbsoluteFill style={{background: BG}}>
-    <Grid />
-    <Hero />
-    <Claim />
-    <Proof />
-    <Balance />
-    <Words />
-    <Close />
+  <AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
+    <Toggle />
+    <Hello />
+    <PayTheID />
+    <LaserEyes />
+    <Lockup />
     {!mute && <Audio src={staticFile('p2id/mix.wav')} />}
   </AbsoluteFill>
 );
