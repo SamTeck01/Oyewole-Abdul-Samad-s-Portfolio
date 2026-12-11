@@ -136,7 +136,7 @@ const LineHook: React.FC = () => {
   const {H, u, tall} = useU();
   if (!inWin(f, 2.4, 3.6)) return null;
   const fs = (tall ? 120 : 110) * u;
-  const t1 = back(f, 2.55, 0.3), t2 = back(f, 2.75, 0.3);
+  const t1 = back(f, 2.72, 0.28), t2 = back(f, 2.88, 0.28);
   const push = prog(f, s(3.3), s(3.58), EASE.in);
   return (
     <AbsoluteFill style={{transform: `scale(${1 + push * 0.5})`, opacity: 1 - push}}>
@@ -161,7 +161,7 @@ const SendCard: React.FC = () => {
   const pressed = inWin(f, 4.75, 4.9);
   const toPhone = prog(f, s(5.0), s(5.3), EASE.in);
   const pw = (tall ? 680 : 500) * u, phh = pw * 2.05;
-  const pin = prog(f, s(5.3), s(5.7), EASE.out);
+  const pin = prog(f, s(5.18), s(5.55), EASE.out);
   const scroll = prog(f, s(5.7), s(6.4), EASE.inOut);
   const leave = prog(f, s(6.35), s(6.65), EASE.in);
   return (
@@ -205,7 +205,7 @@ const Wobble: React.FC<{text: string; at: number; to: number; size: number; colo
         {text.split('').map((c, i) => {
           const p = prog(f, s(at) + i * 0.6, s(at) + i * 0.6 + 12, EASE.back);
           const wave = Math.sin((f - s(at)) / 7 + i * 0.9);
-          return <span key={i} style={{display: 'inline-block', transform: `translateY(${(1 - p) * size * 0.6 + wave * size * 0.04 - gone * size}px) rotate(${wave * 5 + (1 - p) * 30}deg) scale(${p})`}}>{c}</span>;
+          return <span key={i} style={{display: 'inline-block', transform: `translateY(${(1 - p) * size * 0.6 + wave * size * 0.04 - gone * size}px) rotate(${wave * 5 + (1 - p) * 8}deg) scale(${p})`}}>{c}</span>;
         })}
       </div>
       {sparkle && <Sparkle x={W / 2 + size * text.length * 0.3} y={H / 2 - size * 0.55} at={at + 0.2} size={size * 0.45} color={INK} />}
@@ -318,8 +318,8 @@ const Flood: React.FC = () => {
         <Img src={staticFile('p2id/mark.png')} style={{height: bs * 0.55, filter: 'brightness(0) invert(1)'}} />
       </div>
       <div style={{position: 'absolute', left: tall ? 0 : W * 0.06, right: tall ? 0 : undefined, top: tall ? H * 0.28 : H / 2 - fs * 1.1, textAlign: tall ? 'center' : 'left', fontFamily: HEAD, fontWeight: 700, fontSize: fs, lineHeight: 1.05, color: BG, letterSpacing: '-0.03em'}}>
-        <div style={{transform: `scale(${back(f, 14.65, 0.3)})`, transformOrigin: tall ? 'center' : 'left'}}>P2ID</div>
-        <div style={{transform: `scale(${back(f, 14.85, 0.3)})`, transformOrigin: tall ? 'center' : 'left'}}>has landed.</div>
+        <div style={{transform: `scale(${back(f, 14.6, 0.25)})`, transformOrigin: tall ? 'center' : 'left'}}>P2ID</div>
+        <div style={{transform: `scale(${back(f, 14.75, 0.3)})`, transformOrigin: tall ? 'center' : 'left'}}>has landed.</div>
       </div>
       {wipe > 0 && <div style={{position: 'absolute', left: -W * 0.2 + (1 - wipe) * W * 1.4, top: -H * 0.3, width: W * 1.6, height: H * 1.6, background: BG, borderRadius: '45% 0 0 45%'}} />}
     </AbsoluteFill>
@@ -330,23 +330,23 @@ const Flood: React.FC = () => {
 const Lockup: React.FC = () => {
   const f = useCurrentFrame();
   const {u, tall} = useU();
-  if (f < s(16.5)) return null;
-  const sz = (tall ? 160 : 230) * u;
-  const m = back(f, 16.45, 0.35);
+  if (f < s(16.4)) return null;
+  const sz = (tall ? 170 : 280) * u;
+  const m = back(f, 16.4, 0.35);
   const word = 'pvium';
-  const n = Math.max(0, Math.min(word.length, Math.floor((f - s(16.55)) / 3)));
+  const n = Math.max(0, Math.min(word.length, Math.floor((f - s(16.5)) / 3)));
   return (
     <AbsoluteFill style={{background: BG, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 34 * u}}>
       <div style={{display: 'flex', alignItems: 'center', gap: sz * 0.18, fontFamily: HEAD, fontWeight: 700, fontSize: sz, color: INK, letterSpacing: '-0.04em', height: sz * 1.2, minWidth: sz * 3.6}}>
         <Img src={staticFile('p2id/mark.png')} style={{height: sz, transform: `scale(${m}) rotate(${(1 - m) * -120}deg)`}} />
         <span>{word.slice(0, n)}</span>
       </div>
-      <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: sz * 0.34, color: INK, display: 'flex', gap: sz * 0.12}}>
+      <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: sz * 0.42, color: INK, display: 'flex', gap: sz * 0.12}}>
         {['Send.', 'Claim.', 'Prove.'].map((w, i) => (
           <span key={w} style={{display: 'inline-block', transform: `translateY(${(1 - back(f, 17.0 + i * 0.12, 0.25)) * 30 * u}px)`, opacity: f >= s(17.0 + i * 0.12) ? 1 : 0}}>{w}</span>
         ))}
       </div>
-      <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: sz * 0.3, color: PILL, transform: `scale(${back(f, 17.4, 0.25)})`}}>#P2IDbyPvium</div>
+      <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: sz * 0.38, color: PILL, transform: `scale(${back(f, 17.4, 0.25)})`}}>#P2IDbyPvium</div>
     </AbsoluteFill>
   );
 };
