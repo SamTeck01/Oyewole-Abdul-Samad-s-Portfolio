@@ -58,7 +58,7 @@ const Nav: React.FC = () => {
   const f = useCurrentFrame();
   const {W, H, u, tall} = useU();
   if (!inWin(f, 0.1, 2.75)) return null;
-  const sc = tall ? 1.05 : 1.15;
+  const sc = tall ? 1.05 : 1.6;
   const ph = 150 * u * sc, fs = 62 * u * sc;
   const logoIn = back(f, 0.1, 0.35);
   const navIn = out(f, 0.6, 0.45);
@@ -80,7 +80,7 @@ const Nav: React.FC = () => {
   return (
     <AbsoluteFill style={{transform: `translateY(${-leave * H * 0.7}px) scale(${1 + zoom * 0.4}) translateX(${-zoom * focusX}px)`}}>
       <div style={{position: 'absolute', left: ax, top: cy, width: aw, height: ph, borderRadius: ph, background: PILL}} />
-      <div style={{position: 'absolute', left: xs[0], top: cy, width: widths[0], height: ph, borderRadius: ph, background: PILL, transform: `scale(${logoIn})`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: xs[0], top: cy, width: widths[0], height: ph, borderRadius: ph, background: PILL, transform: `scale(${logoIn * (1 + (1 - navIn) * 0.9)})`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <Img src={staticFile('p2id/mark.png')} style={{height: ph * 0.6, filter: 'brightness(0)'}} />
       </div>
       {labels.map((l, i) => {
@@ -134,13 +134,13 @@ const DrawLine: React.FC<{at: number; dur: number; y0: number; amp: number; coin
 const LineHook: React.FC = () => {
   const f = useCurrentFrame();
   const {H, u, tall} = useU();
-  if (!inWin(f, 2.55, 3.65)) return null;
+  if (!inWin(f, 2.4, 3.6)) return null;
   const fs = (tall ? 120 : 110) * u;
-  const t1 = back(f, 2.75, 0.3), t2 = back(f, 2.95, 0.3);
-  const push = prog(f, s(3.3), s(3.65), EASE.in);
+  const t1 = back(f, 2.55, 0.3), t2 = back(f, 2.75, 0.3);
+  const push = prog(f, s(3.3), s(3.58), EASE.in);
   return (
     <AbsoluteFill style={{transform: `scale(${1 + push * 0.5})`, opacity: 1 - push}}>
-      <DrawLine at={2.55} dur={0.8} y0={H * 0.8} amp={H * 0.55} coinR={58 * u} color={BLUE} />
+      <DrawLine at={2.4} dur={0.8} y0={H * 0.8} amp={H * 0.55} coinR={58 * u} color={BLUE} />
       <div style={{position: 'absolute', left: 0, right: 0, top: H / 2 - fs * 1.1, textAlign: 'center', fontFamily: HEAD, fontWeight: 500, fontSize: fs, color: INK, lineHeight: 1.08, letterSpacing: '-0.03em'}}>
         <div style={{transform: `translateY(${(1 - t1) * 40 * u}px) scale(${0.9 + t1 * 0.1})`, opacity: t1 > 0 ? 1 : 0}}>crypto, sent</div>
         <div style={{transform: `translateY(${(1 - t2) * 40 * u}px) scale(${0.9 + t2 * 0.1})`, opacity: t2 > 0 ? 1 : 0}}>to a <span style={{color: PILL}}>name.</span></div>
@@ -159,9 +159,9 @@ const SendCard: React.FC = () => {
   const typed = '@friend'.slice(0, Math.max(0, Math.floor((f - s(4.0)) / 3)));
   const amt = Math.round(tw(f, [s(3.7), s(4.3)], [0, 50]));
   const pressed = inWin(f, 4.75, 4.9);
-  const toPhone = prog(f, s(5.0), s(5.4), EASE.in);
+  const toPhone = prog(f, s(5.0), s(5.3), EASE.in);
   const pw = (tall ? 680 : 500) * u, phh = pw * 2.05;
-  const pin = prog(f, s(5.1), s(5.55), EASE.out);
+  const pin = prog(f, s(5.3), s(5.7), EASE.out);
   const scroll = prog(f, s(5.7), s(6.4), EASE.inOut);
   const leave = prog(f, s(6.35), s(6.65), EASE.in);
   return (
@@ -183,7 +183,7 @@ const SendCard: React.FC = () => {
       {pin > 0 && (
         <div style={{position: 'absolute', left: W / 2 - pw / 2, top: H / 2 - phh / 2 + (1 - pin) * H * 0.9 - leave * H * 1.1, width: pw, height: phh, borderRadius: 80 * u, border: `${8 * u}px solid ${PILL}`, background: '#07090D', overflow: 'hidden', boxSizing: 'border-box'}}>
           <div style={{position: 'absolute', top: 24 * u, left: '50%', width: 150 * u, height: 40 * u, marginLeft: -75 * u, borderRadius: 30 * u, background: '#000', zIndex: 2}} />
-          <Img src={staticFile('p2id/quick.png')} style={{position: 'absolute', left: 0, top: 100 * u - scroll * pw * 0.3, width: pw - 16 * u}} />
+          <Img src={staticFile('p2id/quick.png')} style={{position: 'absolute', left: -pw * 0.04, top: 90 * u - scroll * pw * 0.45, width: pw * 1.45}} />
           <div style={{position: 'absolute', left: 30 * u, right: 30 * u, bottom: 60 * u, height: 90 * u, borderRadius: 28 * u, background: BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 38 * u, color: INK}}>
             {f >= s(6.05) ? '✓ Sent to @friend' : 'Pay @friend'}
           </div>
@@ -203,7 +203,7 @@ const Wobble: React.FC<{text: string; at: number; to: number; size: number; colo
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
       <div style={{display: 'flex', fontFamily: HEAD, fontWeight: 700, fontSize: size, letterSpacing: '-0.03em', color, transform: `scale(${1 + gone * 0.25})`}}>
         {text.split('').map((c, i) => {
-          const p = prog(f, s(at) + i * 2, s(at) + i * 2 + 14, EASE.back);
+          const p = prog(f, s(at) + i * 0.6, s(at) + i * 0.6 + 12, EASE.back);
           const wave = Math.sin((f - s(at)) / 7 + i * 0.9);
           return <span key={i} style={{display: 'inline-block', transform: `translateY(${(1 - p) * size * 0.6 + wave * size * 0.04 - gone * size}px) rotate(${wave * 5 + (1 - p) * 30}deg) scale(${p})`}}>{c}</span>;
         })}
@@ -263,10 +263,9 @@ const Morph: React.FC = () => {
   const f = useCurrentFrame();
   const {u, tall} = useU();
   if (!inWin(f, 12.1, 13.6)) return null;
-  const fs = (tall ? 110 : 130) * u;
+  const fs = (tall ? 130 : 170) * u;
   const check = (at: number) => <span style={{display: 'inline-block', color: GREEN, transform: `scale(${back(f, at, 0.25)})`}}>✓</span>;
-  const pre = out(f, 12.8, 0.25);
-  const fin = f >= s(13.15);
+    const fin = f >= s(13.15);
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
       <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: fs, color: INK, letterSpacing: '-0.03em', whiteSpace: 'nowrap', transform: `scale(${0.85 + back(f, fin ? 13.15 : 12.1, 0.3) * 0.15})`}}>
@@ -274,8 +273,7 @@ const Morph: React.FC = () => {
           <span>Pay the <span style={{color: PILL}}>ID.</span></span>
         ) : (
           <>
-            {pre > 0 && <span style={{display: 'inline-block', color: PILL, transform: `translateX(${(1 - pre) * -60 * u}px)`, opacity: pre}}>{tall ? '' : 'Send to '}</span>}
-            {f >= s(12.55) ? <>n{check(12.55)} address{check(12.68)}</> : 'no address.'}
+                        {f >= s(12.55) ? <>n{check(12.55)} address.</> : 'no address.'}
           </>
         )}
       </div>
@@ -288,13 +286,13 @@ const PillLine: React.FC = () => {
   const f = useCurrentFrame();
   const {W, H, u, tall} = useU();
   if (!inWin(f, 13.6, 14.65)) return null;
-  const pw = (tall ? 860 : 820) * u, ph = 170 * u;
+  const pw = (tall ? 900 : 1150) * u, ph = (tall ? 170 : 220) * u;
   const pin = back(f, 13.6, 0.35);
   return (
     <AbsoluteFill>
       <DrawLine at={13.65} dur={0.85} y0={H * 0.78} amp={H * 0.5} coinR={44 * u} color={GREEN} />
       <div style={{position: 'absolute', left: W / 2 - pw / 2, top: H / 2 - ph / 2, width: pw, height: ph, borderRadius: ph, background: PILL, transform: `scale(${pin})`, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontFamily: HEAD, fontWeight: 500, fontSize: 76 * u, color: BG}}>
+        fontFamily: HEAD, fontWeight: 500, fontSize: (tall ? 80 : 110) * u, color: BG}}>
         <span style={{display: 'inline-block', overflow: 'hidden', height: '1.2em', lineHeight: '1.2em'}}><span style={{display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${-prog(f, s(13.95), s(14.2), EASE.inOut) * 1.2}em)`}}><span>Send to a name.</span><span>Pay the ID.</span></span></span>
       </div>
     </AbsoluteFill>
@@ -310,7 +308,7 @@ const Flood: React.FC = () => {
   const fl = prog(f, s(14.6), s(14.9), EASE.out);
   const ball = prog(f, s(14.7), s(15.3), EASE.out);
   const wipe = prog(f, s(16.15), s(16.6), EASE.inOut);
-  const fs = (tall ? 120 : 130) * u;
+  const fs = (tall ? 130 : 175) * u;
   const bs = tall ? W * 0.95 : H * 0.95;
   return (
     <AbsoluteFill>
@@ -320,8 +318,8 @@ const Flood: React.FC = () => {
         <Img src={staticFile('p2id/mark.png')} style={{height: bs * 0.55, filter: 'brightness(0) invert(1)'}} />
       </div>
       <div style={{position: 'absolute', left: tall ? 0 : W * 0.06, right: tall ? 0 : undefined, top: tall ? H * 0.28 : H / 2 - fs * 1.1, textAlign: tall ? 'center' : 'left', fontFamily: HEAD, fontWeight: 700, fontSize: fs, lineHeight: 1.05, color: BG, letterSpacing: '-0.03em'}}>
-        <div style={{transform: `scale(${back(f, 14.9, 0.3)})`, transformOrigin: tall ? 'center' : 'left'}}>P2ID</div>
-        <div style={{transform: `scale(${back(f, 15.25, 0.3)})`, transformOrigin: tall ? 'center' : 'left'}}>has landed.</div>
+        <div style={{transform: `scale(${back(f, 14.65, 0.3)})`, transformOrigin: tall ? 'center' : 'left'}}>P2ID</div>
+        <div style={{transform: `scale(${back(f, 14.85, 0.3)})`, transformOrigin: tall ? 'center' : 'left'}}>has landed.</div>
       </div>
       {wipe > 0 && <div style={{position: 'absolute', left: -W * 0.2 + (1 - wipe) * W * 1.4, top: -H * 0.3, width: W * 1.6, height: H * 1.6, background: BG, borderRadius: '45% 0 0 45%'}} />}
     </AbsoluteFill>
@@ -332,11 +330,11 @@ const Flood: React.FC = () => {
 const Lockup: React.FC = () => {
   const f = useCurrentFrame();
   const {u, tall} = useU();
-  if (f < s(16.55)) return null;
-  const sz = (tall ? 150 : 170) * u;
-  const m = back(f, 16.6, 0.35);
+  if (f < s(16.5)) return null;
+  const sz = (tall ? 160 : 230) * u;
+  const m = back(f, 16.45, 0.35);
   const word = 'pvium';
-  const n = Math.max(0, Math.min(word.length, Math.floor((f - s(16.75)) / 3)));
+  const n = Math.max(0, Math.min(word.length, Math.floor((f - s(16.55)) / 3)));
   return (
     <AbsoluteFill style={{background: BG, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 34 * u}}>
       <div style={{display: 'flex', alignItems: 'center', gap: sz * 0.18, fontFamily: HEAD, fontWeight: 700, fontSize: sz, color: INK, letterSpacing: '-0.04em', height: sz * 1.2, minWidth: sz * 3.6}}>
