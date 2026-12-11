@@ -1,7 +1,7 @@
 import React from 'react';
 import {HerDeen, HD_DURATION} from './demos/herdeen/HerDeen';
 import {Composition} from 'remotion';
-import {P2ID, P2ID_DURATION} from './demos/p2id/P2ID';
+import {P2ID, P2ID_DURATION} from './demos/p2id/P2ID3';
 import {loadFonts} from './kit/fonts';
 import {HaloScore} from './demos/HaloScore';
 import {PulseStory} from './demos/PulseStory';
