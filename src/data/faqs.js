@@ -5,7 +5,7 @@
 export const faqs = [
   {
     q: 'What does Abdul Samad Oyewole do?',
-    a: 'Abdul Samad Oyewole is a full-stack web developer and technical founder based in Nigeria. He designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript, and has shipped 15+ live products for clients and his own ventures.',
+    a: 'Abdul Samad Oyewole is a full-stack web developer and technical founder based in Nigeria. He designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript, and has built 20+ projects for clients and his own ventures.',
   },
   {
     q: 'What kinds of websites and apps can you build?',

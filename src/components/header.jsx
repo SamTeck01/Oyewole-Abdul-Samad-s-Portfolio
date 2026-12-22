@@ -39,8 +39,8 @@ export default function Header() {
 
         {/* Buttons */}
         <div className="flex items-center gap-x-4">
-          <a
-            href="#contact"
+          <Link
+            to="/#contact"
             className="group p-1 min-[380px]:px-3 md:px-8 min-[380px]:py-2 md:py-3 bg-accent text-dark font-black rounded-full text-[10px] md:text-xs uppercase tracking-[0.2em] whitespace-nowrap hover:bg-white transition-all duration-300 flex items-center gap-2 md:gap-3"
           >
             <div className="w-8 h-8 md:w-10 md:h-10 bg-dark rounded-full flexCenter transition-transform group-hover:rotate-12">
@@ -48,7 +48,7 @@ export default function Header() {
             </div>
             {/* Text hides on very narrow phones so the menu button stays on screen */}
             <span className="sr-only min-[380px]:not-sr-only min-[380px]:whitespace-nowrap">Say Hello</span>
-          </a>
+          </Link>
 
           {/* Mobile Menu Toggle */}
           <button

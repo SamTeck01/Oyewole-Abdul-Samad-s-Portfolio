@@ -1,28 +1,27 @@
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 // eslint-disable-next-line react/prop-types
 export default function Navbar({ containerStyles, onClick }) {
   const navLinks = [
-    { title: 'Home', href: '#home' },
-    { title: 'Services', href: '#services' },
-    { title: 'Projects', href: '#projects' },
-    { title: 'About me', href: '#about' },
-    { title: 'Experience', href: '#experience' },
-    { title: 'FAQ', href: '#faq' },
+    { title: 'Home', to: '/#home' },
+    { title: 'Services', to: '/#services' },
+    { title: 'Work', to: '/work' },
+    { title: 'About me', to: '/#about' },
+    { title: 'Experience', to: '/#experience' },
+    { title: 'FAQ', to: '/#faq' },
   ];
 
   return (
     <nav className={`${containerStyles}`}>
       {navLinks.map((link, index) => (
-        <motion.a
+        <Link
           key={index}
-          href={link.href}
+          to={link.to}
           onClick={onClick}
           className="text-white/60 hover:text-white transition-colors font-inter text-sm font-medium relative group"
-          whileHover={{ y: -1 }}
         >
           {link.title}
-        </motion.a>
+        </Link>
       ))}
     </nav>
   );

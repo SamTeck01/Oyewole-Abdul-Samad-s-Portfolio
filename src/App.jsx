@@ -1,7 +1,11 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Header from "./components/header";
 import Home from './components/Home';
+import ScrollManager from './components/ScrollManager';
 import Footer from './pages/Footer';
+import Work from './pages/Work';
+import CaseStudy from './pages/CaseStudy';
+import NotFound from './pages/NotFound';
 
 /* Router-free shell so the build can prerender it with a StaticRouter
    (see src/entry-server.jsx). The browser wraps it in BrowserRouter. */
@@ -14,11 +18,14 @@ export function AppShell() {
       >
         Skip to content
       </a>
+      <ScrollManager />
       <Header />
       <main id="main">
         <Routes>
           <Route path='/' element={<Home />} />
-          <Route path='*' element={<p>Page not found😏</p>} />
+          <Route path='/work' element={<Work />} />
+          <Route path='/work/:slug' element={<CaseStudy />} />
+          <Route path='*' element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

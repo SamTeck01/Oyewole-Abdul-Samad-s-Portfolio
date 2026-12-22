@@ -25,7 +25,7 @@ const services = [
     icon: ShoppingCart01Icon,
     pitch: 'An online store your customers enjoy buying from, with product catalogue, cart, checkout and an admin to manage orders.',
     includes: ['Product and inventory management', 'Payments and checkout', 'Order dashboard', 'Built to convert'],
-    proof: 'FanceLux, Ibajay Gadgets, Fabulous Gadgets',
+    proof: 'FanceLux, TintaShift, Toyes Tech',
   },
   {
     title: 'Web Apps & Dashboards',
@@ -39,7 +39,7 @@ const services = [
     icon: AiBrain01Icon,
     pitch: 'AI assistants that answer from your own documents, and automations that remove repetitive admin from your team.',
     includes: ['AI chat on your data (RAG)', 'Lead capture and follow-up', 'Tool integrations', 'Custom internal systems'],
-    proof: 'Recall, Oonava',
+    proof: 'LabBridge, Edukate, Recall',
   },
 ];
 
@@ -65,7 +65,7 @@ export default function Services() {
             Services 🚀
           </h2>
           <p className="mt-6 text-dark/60 text-base md:text-lg leading-relaxed">
-            I&apos;ve shipped 15+ live products for businesses, founders and brands in Nigeria and abroad.
+            I build premium-feel products: considered design, smooth motion and fast pages. 20+ projects so far for businesses, founders and brands in Nigeria and abroad.
             Pick what you need, or tell me your idea and I&apos;ll recommend the right build.
           </p>
         </motion.div>
@@ -117,7 +117,7 @@ export default function Services() {
             {steps.map((st) => (
               <div key={st.n} className="border-t-2 border-dark pt-6">
                 <p className="font-black text-purple-ink mb-3">{st.n}</p>
-                <p className="font-black uppercase tracking-tight text-lg mb-2">{st.title}</p>
+                <p className="font-black uppercase tracking-tight text-lg mb-2 text-dark">{st.title}</p>
                 <p className="text-dark/60 text-sm leading-relaxed">{st.text}</p>
               </div>
             ))}

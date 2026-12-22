@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import mypics from '../assets/samteck picture.jpg';
 import resume from '../assets/Abdul-Samad-Oyewole-Resume.pdf';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -28,26 +29,26 @@ export default function Hero() {
                 <motion.div
                     className="z-10"
                     variants={containerVariants}
-                    initial="hidden"
+                    initial={false}
                     animate="visible"
                 >
-                    <motion.h1 variants={itemVariants} className="text-[38px] md:text-[85px] font-black text-white leading-[1.2] mb-8 tracking-tighter">
-                        WEBSITES & APPS <br />
-                        THAT 🔥GROW <br />
+                    <motion.h1 variants={itemVariants} className="text-[36px] md:text-[64px] lg:text-[60px] xl:text-[78px] font-black text-white leading-[1.12] mb-8 tracking-tighter">
+                        PREMIUM WEBSITES <br />
+                        & APPS THAT 🔥GROW <br />
                         YOUR BUSINESS
                     </motion.h1>
 
                     <motion.p variants={itemVariants} className="text-white/60 text-base md:text-lg max-w-xl mb-12 font-inter leading-relaxed">
-                        I&apos;m Abdul Samad, a full-stack developer and technical founder. I design and build fast business websites, online stores, dashboards and AI tools for brands in Nigeria and worldwide, with 15+ live products shipped. Tell me what you need and I&apos;ll send a plan and quote.
+                        I&apos;m Abdul Samad, a full-stack developer and technical founder. I build digital products that feel premium: websites, stores, dashboards and AI tools with the detail, speed and motion of a top brand. Tell me what you need and I&apos;ll send a plan and quote.
                     </motion.p>
 
                     <motion.div variants={itemVariants} className="flex flex-wrap gap-6 items-center mb-16">
-                        <a href="#contact" className="px-10 py-3 md:py-4 bg-accent text-dark font-black rounded-full hover:bg-white transition-all duration-300 flex items-center gap-4 group shadow-[0_0_30px_rgba(195,255,46,0.1)]">
+                        <Link to="/#contact" className="px-10 py-3 md:py-4 bg-accent text-dark font-black rounded-full hover:bg-white transition-all duration-300 flex items-center gap-4 group shadow-[0_0_30px_rgba(195,255,46,0.1)]">
                             <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-dark flexCenter transition-transform group-hover:rotate-12">
                                 <HugeiconsIcon icon={AiChat02Icon} size={22} color="#C3FF2E" strokeWidth={2.5} />
                             </div>
                             <span className="text-sm md:text-base uppercase tracking-widest">Let&apos;s Talk</span>
-                        </a>
+                        </Link>
                         <a href={resume} download className="px-10 py-3 md:py-4 border-2 border-white/20 text-white font-black rounded-full hover:border-white transition-all duration-300 flex items-center gap-4 group">
                             <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flexCenter transition-transform group-hover:rotate-12">
                                 <HugeiconsIcon icon={Download04Icon} size={22} color="#080808" strokeWidth={2.5} />
@@ -76,8 +77,8 @@ export default function Hero() {
 
                 {/* Image / Blob */}
                 <motion.div
-                    className="relative flex justify-center lg:justify-end"
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    className="relative isolate flex justify-center lg:justify-end"
+                    initial={false}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 1, ease: "easeOut" }}
                 >

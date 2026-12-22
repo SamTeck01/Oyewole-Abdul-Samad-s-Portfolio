@@ -1,6 +1,6 @@
 # Abdul Samad Oyewole
 
-> Full-stack web developer and technical founder based in Nigeria, working with clients in Nigeria and worldwide. Designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript. 15+ live products shipped. Open to freelance projects and full-time roles.
+> Full-stack web developer and technical founder based in Nigeria, working with clients in Nigeria and worldwide. Designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript. 20+ projects built. Open to freelance projects and full-time roles.
 
 - Website: https://abdul-samads-portfolio.vercel.app/
 - Email: samadoye28@gmail.com
@@ -26,14 +26,7 @@ Pricing is quoted per project; start with a free call on WhatsApp or email.
 
 ## Selected work
 
-- [Excel Academy](https://www.excelacademyonline.com): EdTech platform for ICAN and ACCA candidates; marketing site, student learning app and admin dashboard.
-- [Recall](https://recall-gamma-ten.vercel.app): AI company knowledge assistant; retrieval-augmented generation with pgvector and citations.
-- [Oonava](https://www.oonava.com): website for an AI automation and integrations agency.
-- [Pace Consults](https://www.paceconsults.ng) and [Orange County](https://www.orangecounty.estate): real-estate company site and estate sales sites.
-- [Vemu Homes](https://vemu-homes.vercel.app): shortlet booking platform with admin dashboard and Supabase backend.
-- [FanceLux](https://fancelux.vercel.app): luxury e-commerce storefront.
-- [LabBridge](https://labbridge-two.vercel.app): interactive 3D virtual science laboratory (Three.js, WebGL).
-- [Food Bridge](https://food-bridge-amber.vercel.app): surplus-food platform with operational dashboards.
+<!-- work -->
 
 ## Skills
 
