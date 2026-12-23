@@ -1,9 +1,7 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import mypics from '../assets/samteck picture.jpg';
-import resume from '../assets/Abdul-Samad-Oyewole-Resume.pdf';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { AiChat02Icon, Download04Icon } from '@hugeicons/core-free-icons';
+import { Button } from './ui';
+import { whatsapp } from '../data/services';
 
 export default function Hero() {
     const containerVariants = {
@@ -32,46 +30,20 @@ export default function Hero() {
                     initial={false}
                     animate="visible"
                 >
-                    <motion.h1 variants={itemVariants} className="text-[36px] md:text-[64px] lg:text-[60px] xl:text-[78px] font-black text-white leading-[1.12] mb-8 tracking-tighter">
-                        PREMIUM WEBSITES <br />
-                        & APPS THAT 🔥GROW <br />
-                        YOUR BUSINESS
+                    <motion.h1 variants={itemVariants} className="whitespace-nowrap text-[min(11.6vw,56px)] sm:text-[72px] md:text-[96px] lg:text-[70px] xl:text-[88px] 2xl:text-[100px] font-black text-white leading-[0.98] mb-8 tracking-[-0.05em]">
+                        PREMIUM SITES <br />
+                        & APPS THAT <br />
+                        🔥GROW YOUR <br />
+                        BUSINESS
                     </motion.h1>
 
-                    <motion.p variants={itemVariants} className="text-white/60 text-base md:text-lg max-w-xl mb-12 font-inter leading-relaxed">
-                        I&apos;m Abdul Samad, a full-stack developer and technical founder. I build digital products that feel premium: websites, stores, dashboards and AI tools with the detail, speed and motion of a top brand. Tell me what you need and I&apos;ll send a plan and quote.
+                    <motion.p variants={itemVariants} className="text-white/80 text-lg md:text-2xl max-w-xl mb-10 leading-snug">
+                        I&apos;m Abdul Samad. I design and build websites, stores and apps with the detail, speed and motion of a top brand.
                     </motion.p>
 
-                    <motion.div variants={itemVariants} className="flex flex-wrap gap-6 items-center mb-16">
-                        <Link to="/#contact" className="px-10 py-3 md:py-4 bg-accent text-dark font-black rounded-full hover:bg-white transition-all duration-300 flex items-center gap-4 group shadow-[0_0_30px_rgba(195,255,46,0.1)]">
-                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-dark flexCenter transition-transform group-hover:rotate-12">
-                                <HugeiconsIcon icon={AiChat02Icon} size={22} color="#C3FF2E" strokeWidth={2.5} />
-                            </div>
-                            <span className="text-sm md:text-base uppercase tracking-widest">Let&apos;s Talk</span>
-                        </Link>
-                        <a href={resume} download className="px-10 py-3 md:py-4 border-2 border-white/20 text-white font-black rounded-full hover:border-white transition-all duration-300 flex items-center gap-4 group">
-                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flexCenter transition-transform group-hover:rotate-12">
-                                <HugeiconsIcon icon={Download04Icon} size={22} color="#080808" strokeWidth={2.5} />
-                            </div>
-                            <span className="text-sm md:text-base uppercase tracking-widest">Download CV</span>
-                        </a>
-                    </motion.div>
-
-                    <motion.div variants={itemVariants} className="">
-                        <p className="text-white/60 text-[10px] font-black uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
-                            Currently
-                        </p>
-                        <div className="flex flex-wrap items-center gap-3">
-                            <span className="px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-[11px] font-black uppercase tracking-widest">
-                                Open to Freelance &amp; Full-time
-                            </span>
-                            <span className="px-4 py-2 rounded-full border border-white/10 text-white/70 text-[11px] font-black uppercase tracking-widest">
-                                Founder &amp; CTO &middot; Tiqra
-                            </span>
-                            <span className="px-4 py-2 rounded-full border border-white/10 text-white/70 text-[11px] font-black uppercase tracking-widest">
-                                Frontend Lead &middot; Food Bridge
-                            </span>
-                        </div>
+                    <motion.div variants={itemVariants} className="flex flex-wrap gap-4 items-center">
+                        <Button to="/work">See my work</Button>
+                        <Button href={whatsapp("Hi Abdul Samad, I'd like to talk about a project.")} tone="lineLight" arrow={false}>Let&apos;s talk</Button>
                     </motion.div>
                 </motion.div>
 

@@ -18,12 +18,11 @@ export default function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-32 bg-white text-dark">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-10 py-24 md:py-32 bg-white text-dark">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="max_padd_container grid lg:grid-cols-[0.8fr,1.2fr] gap-16">
         <div>
-          <p className="text-[11px] font-black uppercase tracking-[0.3em] text-dark/60 mb-4">Questions clients ask</p>
-          <h2 id="faq-title" className="text-[40px] md:text-[64px] font-black uppercase tracking-tighter leading-[1.05]">
+          <h2 id="faq-title" className="text-[44px] md:text-[88px] font-black uppercase tracking-tighter leading-[1.05]">
             FAQ 🤔
           </h2>
           <p className="mt-6 text-dark/60 leading-relaxed max-w-md">

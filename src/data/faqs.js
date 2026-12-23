@@ -4,14 +4,6 @@
    factual and self-contained (each should make sense quoted on its own). */
 export const faqs = [
   {
-    q: 'What does Abdul Samad Oyewole do?',
-    a: 'Abdul Samad Oyewole is a full-stack web developer and technical founder based in Nigeria. He designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript, and has built 20+ projects for clients and his own ventures.',
-  },
-  {
-    q: 'What kinds of websites and apps can you build?',
-    a: 'Business and company websites, online stores with product management and checkout, booking platforms, learning platforms (LMS), admin dashboards, SaaS products, and AI assistants that answer questions from your own documents. Past work includes Excel Academy (an EdTech platform), Vemu Homes (a property booking platform), FanceLux (luxury e-commerce) and Recall (an AI knowledge assistant).',
-  },
-  {
     q: 'How much does a website or web app cost?',
     a: 'It depends on the scope: the number of pages, features such as payments or user accounts, and whether you need an admin dashboard. Send a short description of your project on WhatsApp or email and you will get a free quote and plan.',
   },
@@ -38,5 +30,13 @@ export const faqs = [
   {
     q: 'How do I start a project with you?',
     a: 'Message Abdul Samad on WhatsApp at +234 902 303 6748 or email samadoye28@gmail.com with a short description of what you need. The first step is a free call to understand your goals and budget.',
+  },
+  {
+    q: 'What kinds of websites and apps can you build?',
+    a: 'Business and company websites, online stores with product management and checkout, booking platforms, learning platforms (LMS), admin dashboards, SaaS products, and AI assistants that answer questions from your own documents. Past work includes Excel Academy (an EdTech platform), Vemu Homes (a property booking platform), FanceLux (luxury e-commerce) and Recall (an AI knowledge assistant).',
+  },
+  {
+    q: 'What does Abdul Samad Oyewole do?',
+    a: 'Abdul Samad Oyewole is a full-stack web developer and technical founder based in Nigeria. He designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript, and has built 20+ projects for clients and his own ventures.',
   },
 ];

@@ -57,7 +57,7 @@ const urls = routes.map((r) => `  <url>\n    <loc>${SITE}${r}</loc>\n  </url>`).
 await writeFile(resolve(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
 const llms = resolve(root, 'dist/llms.txt');
-const work = projects.map((p) => `- [${p.title}](${SITE}${p.path}): ${p.lead} Live: ${p.link}`).join('\n');
+const work = projects.map((p) => `- [${p.title}](${SITE}${p.path}): ${p.lead}${p.link ? ` Live: ${p.link}` : ''}`).join('\n');
 await writeFile(llms, (await readFile(llms, 'utf8')).replace('<!-- work -->', () => work));
 
 await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true });

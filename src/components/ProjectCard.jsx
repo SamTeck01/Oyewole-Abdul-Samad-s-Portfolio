@@ -6,7 +6,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 
 /* The whole card is one real link, so it can be opened in a new tab or shared. */
-export default function ProjectCard({ project, heading: Heading = 'h3' }) {
+export default function ProjectCard({ project, heading: Heading = 'h3', compact = false }) {
   // The clip loads only when a mouse is over the card, so phones and quick
   // scrolling never download it.
   const [hover, setHover] = useState(false);
@@ -21,8 +21,8 @@ export default function ProjectCard({ project, heading: Heading = 'h3' }) {
       onPointerEnter={(e) => { if (project.video && e.pointerType === 'mouse' && canPlay()) setHover(true); }}
       onPointerLeave={() => setHover(false)}
     >
-      <div className="relative overflow-hidden rounded-4xl md:rounded-5xl border-[3px] border-dark/5 bg-white shadow-sm group-hover:shadow-xl transition-shadow duration-500 p-3 md:p-4">
-        <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-dark/5">
+      <div>
+        <div className="relative aspect-[16/10] rounded-3xl md:rounded-4xl overflow-hidden bg-dark/5 border border-dark/10">
           <img
             src={project.desktop}
             alt={`${project.title} on a computer`}
@@ -57,15 +57,15 @@ export default function ProjectCard({ project, heading: Heading = 'h3' }) {
             </Link>
           </Heading>
           <p className="text-dark/70 text-base md:text-base leading-snug mb-5 max-w-sm">{project.lead}</p>
-          <div className="flex flex-wrap gap-2">
+          {!compact && <div className="flex flex-wrap gap-2">
             <span className="px-4 py-1.5 border-2 border-dark/5 rounded-full text-[11px] font-black uppercase text-dark/60 italic tracking-widest">{project.type}</span>
             {project.tags.slice(0, 2).map((tag) => (
               <span key={tag} className="px-4 py-1.5 bg-dark/5 rounded-full text-[11px] font-black uppercase text-dark/60 tracking-widest">{tag}</span>
             ))}
-          </div>
+          </div>}
         </div>
-        <span aria-hidden="true" className="flex-shrink-0 w-14 h-14 md:w-20 md:h-20 rounded-full border-[3px] border-dark/5 flexCenter text-dark transition-all duration-300 group-hover:border-dark group-hover:bg-dark group-hover:text-accent">
-          <HugeiconsIcon icon={ArrowUpRight01Icon} size={30} color="currentColor" strokeWidth={3} className="group-hover:rotate-45 transition-transform duration-500" />
+        <span aria-hidden="true" className={`flex-shrink-0 ${compact ? 'w-12 h-12' : 'w-14 h-14 md:w-16 md:h-16'} rounded-full border-[3px] border-dark/5 flexCenter text-dark transition-all duration-300 group-hover:border-dark group-hover:bg-dark group-hover:text-accent`}>
+          <HugeiconsIcon icon={ArrowUpRight01Icon} size={24} color="currentColor" strokeWidth={2.8} className="group-hover:rotate-45 transition-transform duration-500" />
         </span>
       </div>
     </motion.article>

@@ -1,27 +1,31 @@
-import Hero from "./Hero";
-import Services from "./Services";
-import Projects from "./Projects";
-import ClientAsks from "./ClientAsks";
-import AboutPage from "./About-Page";
-import Experience from "./Experience";
-import Skills from "./Skills";
-import FAQ from "./FAQ";
-import Connect from "./Connect";
+import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import Hero from './Hero';
+import Reel from './Reel';
+import FeaturedWork from './FeaturedWork';
+import ClientAsks from './ClientAsks';
+import ServicesTeaser from './ServicesTeaser';
+import AboutTeaser from './AboutTeaser';
+import Connect from './Connect';
 
-/* Order is client-first: what I do -> proof (work, then what clients asked for) ->
-   who I am -> recruiter detail (experience, skills) -> objections (FAQ) -> contact. */
+/* Sections that used to be on this page. Old shared links still land right. */
+const moved = { '#experience': '/about#experience', '#skills': '/about#skills', '#faq': '/services#faq' };
+
+/* Proof first: what I make, then what clients asked for, then what you can
+   order. Detail lives on /work, /services and /about. */
 export default function Home() {
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => { if (moved[hash]) navigate(moved[hash], { replace: true }); }, [hash, navigate]);
   return (
-    <div className="bg-dark overflow-x-hidden">
+    <div className="bg-dark overflow-x-clip">
       <Hero />
-      <Services />
-      <Projects />
+      <Reel />
+      <FeaturedWork />
       <ClientAsks />
-      <AboutPage />
-      <Experience />
-      <Skills />
-      <FAQ />
+      <ServicesTeaser />
+      <AboutTeaser />
       <Connect />
     </div>
-  )
+  );
 }

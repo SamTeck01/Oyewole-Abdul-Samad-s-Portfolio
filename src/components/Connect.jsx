@@ -66,7 +66,7 @@ export default function Connect() {
                 <HugeiconsIcon icon={UpworkIcon} size={32} strokeWidth={2} />
               </a>
             </div>
-            <p className="text-white/60 text-lg md:text-xl max-w-2xl font-inter font-medium leading-relaxed uppercase tracking-widest">
+            <p className="text-white/60 text-lg md:text-xl max-w-2xl font-inter leading-relaxed">
               Have a project in mind or just want to say hi? <br />
               Feel free to reach out.
             </p>

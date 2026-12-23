@@ -20,6 +20,14 @@ html {
   scroll-behavior: smooth;
 }
 
+.page-in { animation: page-in .45s ease-out both; }
+@keyframes page-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-in { animation: none; }
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 8px;

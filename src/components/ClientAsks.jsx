@@ -12,9 +12,9 @@ const asks = [
 
 export default function ClientAsks() {
   return (
-    <section id="clients" className="pb-24 md:pb-32 bg-white text-dark">
+    <section id="clients" className="pb-24 md:pb-36 bg-white text-dark">
       <div className="max_padd_container">
-        <h2 className="text-[38px] md:text-[64px] font-black uppercase tracking-tighter leading-[0.95] mb-14 md:mb-20">
+        <h2 className="text-[44px] md:text-[80px] xl:text-[104px] font-black uppercase tracking-tighter leading-[0.95] mb-14 md:mb-20">
           They asked 👋<br />I shipped
         </h2>
         <div className="grid md:grid-cols-2 gap-5 md:gap-6">

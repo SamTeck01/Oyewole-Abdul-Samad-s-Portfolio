@@ -2,7 +2,9 @@
    /work/<slug>. To add a project: drop `<slug>-desktop.webp` (1440x900) and
    `<slug>-mobile.webp` (780x1688) into src/assets/projects, then add an entry.
    Order here is the order on the Work page. Only write what is true and
-   checkable: no invented numbers, quotes or client names. */
+   checkable: no invented numbers, quotes or client names. Gallery names that
+   start with `phone` are tall phone shots. `sample: true` adds a note that the
+   screens show sample data. `link` is optional. */
 const files = import.meta.glob('../assets/projects/*.webp', { eager: true, import: 'default' });
 const videos = import.meta.glob('../assets/motion/*.mp4', { eager: true, import: 'default', query: '?url' });
 export const shot = (name) => files[`../assets/projects/${name}.webp`];
@@ -30,16 +32,27 @@ const list = [
     slug: 'excel', title: 'Excel Academy', category: 'Web apps', featured: true, year: '2026',
     type: 'EdTech Platform', tags: ['Next.js', 'React', 'Flutter', 'Paystack'],
     link: 'https://www.excelacademyonline.com',
-    lead: 'Website, student app and admin dashboard for ICAN, ACCA and other accounting exam candidates.',
+    lead: 'A full online academy: website, student app and admin for professional exams, from ICAN and CITN to ACCA and CIS.',
     role: 'Design and development of the website, student app and admin dashboard',
     problem: ['Exam candidates study around full-time jobs, so everything has to work from a phone.', 'They need lectures, notes and realistic exam practice in one place, and the academy needs to run courses, students and payments without a developer.'],
     built: ['Three connected products, from the first visit to the mock exam result.', 'Students browse courses, pay with Paystack and go straight to their lessons. Mock exams have a timer, pause and results, and live challenge matches add a leaderboard. Staff manage courses, students and content from the admin dashboard.'],
     hard: [
       ['Blocked networks', "Some Nigerian networks block the backend host's address, so the site routes those requests through the academy's own domain."],
-      ['Returning students', 'Signed-in students skip the marketing pages and land on their dashboard.'],
+      ['Big video uploads', 'Lesson videos go up in small pieces, and carry on from the last one if the connection drops.'],
+      ['Cheating', 'Challenge answers are checked on the server and never sent to the browser first.'],
     ],
-    numbers: [['3', 'connected products: website, student app and admin'], ['ICAN + ACCA', 'candidates it is built for']],
-    gallery: [['section-1', 'The marketing site.'], ['app-desktop', 'Student app sign-in.'], ['admin-desktop', 'Admin sign-in.']],
+    numbers: [['3', 'connected products: website, student app and admin'], ['90', 'courses in the catalogue'], ['6', 'tracks: ICAN, CITN, ACCA, CIS, ICSAN and professional development']],
+    sample: true,
+    gallery: [
+      ['student-dashboard', 'The student home: carry on where you stopped, with mock exam scores beside it.'],
+      ['phone-dashboard'], ['phone-exam'], ['phone-result'], ['phone-challenge'],
+      ['mock-exam', 'A timed mock exam that can be paused.'], ['exam-result', 'Results explain every answer.'],
+      ['live-challenge', 'Live challenge matches against another student.'], ['leaderboard', 'A weekly leaderboard.'],
+      ['explore', 'Every course, by exam body and level.'], ['website-courses', 'The public course catalogue.'],
+      ['admin-overview', 'What staff see first.'], ['admin-course', 'One course: sections, videos, mock exam.'],
+      ['admin-exam-builder', 'Staff write exam questions without a developer.'], ['admin-payments', 'Every course payment.'],
+      ['admin-students', 'Who is studying what.'], ['admin-courses', 'All programmes in one place.'],
+    ],
   },
   {
     slug: 'edukate', title: 'Edukate', category: 'AI & 3D', featured: true, year: '2026',
@@ -47,13 +60,21 @@ const list = [
     link: 'https://edukate-uil.com',
     lead: 'A phone-first study platform where the AI answers only from your course material.',
     role: 'Design and development',
-    problem: ['Course material is scattered across group chats, and general AI tools make up answers.', 'Physical Sciences students need the right notes for their course and level, and answers they can check before an exam.'],
+    problem: ['Course material is scattered across group chats, and general AI tools make up answers.', 'Physical Sciences students at the University of Ibadan need the right notes for their course and level, and answers they can check before an exam.'],
     built: ['Notes, quizzes, flashcards and Buhari, an assistant that shows its sources.', 'Students pick their material and ask questions. Buhari answers from the documents they selected and cites the page. The same material feeds flashcards and quizzes, and progress is saved. New uploads go through an admin review queue first.'],
     hard: [
-      ['Scanned notes', 'Many handouts are photos of paper. Those pages are rendered as images, so they still open and read properly on a phone.'],
+      ['Made-up answers', 'Buhari searches only the material the student opened, names the page for each point, and says so when the notes do not cover it.'],
+      ['Scanned notes', 'Many handouts are photos of paper, so a vision model reads the page images when a PDF has no text.'],
+      ['Cheating on quizzes', 'The database marks the quiz. Students cannot read the answers until they have submitted.'],
       ['Private by default', 'Database rules decide who can read each record, so one student never sees another’s work.'],
     ],
-    gallery: [['section-1', 'Everything a course needs in one place.']],
+    sample: true,
+    gallery: [
+      ['in-reader-ask-buhari', 'Read the note and ask Buhari beside it, with page numbers.'],
+      ['phone-dashboard'], ['phone-ask-buhari'], ['phone-reader'], ['phone-summary'], ['phone-quiz'], ['phone-flashcard'], ['phone-progress'], ['phone-library'],
+      ['in-dashboard', 'Home: carry on from the page where you stopped.'], ['in-quiz-result', 'Quiz results show what to revisit and why.'],
+      ['in-admin-review', 'Staff check every student upload before it goes live.'], ['section-1', 'The public site.'],
+    ],
   },
   {
     slug: 'tintashift', title: 'TintaShift', category: 'Stores & food', featured: true, year: '2026',
@@ -71,7 +92,24 @@ const list = [
     gallery: [['section-1', 'The shop, with every set in every shade.']],
   },
   {
-    slug: 'foodbridge', title: 'Food Bridge', category: 'Web apps', featured: true, year: '2026',
+    slug: 'toyes', title: 'Toyes Tech', category: 'Stores & food', featured: true, year: '2026',
+    type: 'Store + Point of Sale', tags: ['React', 'Vite', 'Supabase'],
+    link: 'https://toyes-tech.vercel.app',
+    lead: 'An online phone and gadget shop, with the till and head office behind it.',
+    role: 'Design and development',
+    problem: ['A shop that sells online and over the counter needs one stock count.', 'Power and internet drop, and sales cannot stop when they do. The owner also needs to see every branch.'],
+    built: ['A public shop, an offline-first till and a head-office admin.', 'Cashiers keep selling without internet, and sales sync when the connection returns. Head office manages several stores, imports stock from a spreadsheet and prints receipts. Online orders have delivery zones for Ilorin.'],
+    sample: true,
+    gallery: [
+      ['pos', 'The till: tap products, take cash, card or transfer.'],
+      ['phone-pos'], ['phone-hq'],
+      ['offline', 'No internet? The sale is saved and syncs later.'], ['receipt', 'Cash, change and a printed receipt.'],
+      ['hq', 'Head office: today’s money across every store.'], ['reports', 'What sells, where, and how people paid.'],
+      ['products', 'One product list, shared by all stores.'], ['section-1', 'The public shop.'],
+    ],
+  },
+  {
+    slug: 'foodbridge', title: 'Food Bridge', category: 'Web apps', year: '2026',
     type: 'Social Impact', tags: ['Next.js', 'React', 'Tailwind CSS', 'Appwrite'],
     link: 'https://food-bridge-amber.vercel.app/',
     lead: 'Moves surplus food from donors to the people and organisations who need it.',
@@ -122,14 +160,22 @@ const list = [
     gallery: [['section-1', 'Listings and availability.']],
   },
   {
-    slug: 'toyes', title: 'Toyes Tech', category: 'Stores & food', year: '2026',
-    type: 'Store + Point of Sale', tags: ['React', 'Vite', 'Supabase'],
-    link: 'https://toyes-tech.vercel.app',
-    lead: 'An online phone and gadget shop, with the till and head office behind it.',
-    role: 'Design and development',
-    problem: ['A shop that sells online and over the counter needs one stock count.', 'Power and internet drop, and sales cannot stop when they do. The owner also needs to see every branch.'],
-    built: ['A public shop, an offline-first till and a head-office admin.', 'Cashiers keep selling without internet, and sales sync when the connection returns. Head office manages several stores, imports stock from a spreadsheet and prints receipts. Online orders have delivery zones for Ilorin. Only the public shop is shown here, because the till holds the client’s own records.'],
-    gallery: [['section-1', 'The public shop.']],
+    slug: 'gtech', title: 'GTech POS', category: 'Web apps', year: '2026',
+    type: 'Point of Sale', tags: ['React', 'TypeScript', 'Cloudflare Workers', 'PostgreSQL'],
+    lead: 'A till and head office for gadget shops, on a backend built from scratch.',
+    role: 'Design and development. A pitch build, not yet in a shop.',
+    problem: ['Shop owners find out about missing money and stock too late.', 'A shop with two branches needs to know today’s takings, who sold what, and which sales look wrong, without waiting for a weekly count.'],
+    built: ['A fast till for staff, and an overview that tells the owner what needs attention.', 'The till keeps selling offline. The owner sees money taken, profit and stock per store, and gets a flag when something was sold below its last price. Stock can be added from a photo of the supplier’s receipt, read on the device itself.'],
+    hard: [
+      ['Money rules', 'The database itself decides who can see and change what, so a mistake in a screen cannot leak or change records.'],
+      ['Losing data', 'A full backup is made every night, the last 30 are kept, and the tests restore one every time they run.'],
+    ],
+    sample: true,
+    gallery: [
+      ['overview', 'The owner’s view: takings, profit and what needs a look.'], ['phone-hq'],
+      ['change', 'Works out the change for the cashier.'], ['offline', 'Still selling with no internet.'],
+      ['sales', 'Every sale, with who sold it.'], ['reports', 'Seven days at a glance.'],
+    ],
   },
   {
     slug: 'oonava', title: 'Oonava', category: 'Business sites', year: '2026',
@@ -281,7 +327,7 @@ export const projects = list.map((p) => ({
   desktop: shot(`${p.slug}-desktop`),
   mobile: shot(`${p.slug}-mobile`),
   video: videos[`../assets/motion/${p.slug}-motion.mp4`],
-  gallery: (p.gallery || []).map(([name, caption]) => ({ src: shot(`${p.slug}-${name}`), caption })),
+  gallery: (p.gallery || []).map(([name, caption]) => ({ src: shot(`${p.slug}-${name}`), caption, phone: name.startsWith('phone') })),
 }));
 
 export const featured = projects.filter((p) => p.featured);

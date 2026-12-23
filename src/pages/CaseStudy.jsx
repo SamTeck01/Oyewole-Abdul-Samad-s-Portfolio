@@ -48,12 +48,41 @@ function Shot({ src, caption, alt, className = '' }) {
   );
 }
 
+/* Wide screens go big, then in pairs. Phones sit together in one band. */
+function Gallery({ p }) {
+  const wide = p.gallery.filter((g) => !g.phone);
+  const phones = [p.mobile && { src: p.mobile }, ...p.gallery.filter((g) => g.phone)].filter(Boolean);
+  const [lead, ...rest] = wide;
+  const beside = lead && phones.length === 1;
+  return (
+    <div className="grid md:grid-cols-12 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-14 items-start">
+      {lead && <Shot {...lead} alt={`${p.title}: ${lead.caption}`} className={beside ? 'md:col-span-8' : 'md:col-span-12'} />}
+      {phones.length > 0 && (
+        <figure className={beside ? 'md:col-span-4' : 'md:col-span-12 min-w-0 -mx-6 md:mx-0'}>
+          <div
+            className={`bg-dark/[0.06] md:rounded-4xl ${beside ? 'rounded-3xl flexCenter p-8 md:p-7' : `flex snap-x snap-mandatory overflow-x-auto gap-5 md:gap-8 px-6 py-10 md:p-14 ${phones.length < 6 ? 'lg:justify-center' : ''}`}`}
+            {...(beside ? {} : { tabIndex: 0, role: 'group', 'aria-label': `${p.title} on a phone, ${phones.length} screens` })}
+          >
+            {phones.map((g, i) => (
+              <img key={g.src} src={g.src} alt={`${p.title} on a phone${phones.length > 1 ? `, screen ${i + 1}` : ''}`} loading="lazy" decoding="async" width="390" height="844" className={`block h-auto rounded-[28px] border-[6px] border-dark shadow-xl ${beside ? 'w-full max-w-[230px]' : `shrink-0 snap-center w-[230px] ${phones.length < 6 ? 'lg:shrink lg:min-w-0' : ''}`}`} />
+            ))}
+          </div>
+          <figcaption className={`mt-3 text-base text-dark/60 font-inter ${beside ? '' : 'px-6 md:px-0'}`}>On a phone.</figcaption>
+        </figure>
+      )}
+      {rest.map((g, i) => (
+        <Shot key={g.src} {...g} alt={`${p.title}: ${g.caption}`} className={rest.length % 2 && i === rest.length - 1 ? 'md:col-span-12' : 'md:col-span-6'} />
+      ))}
+      {p.sample && <p className="md:col-span-12 text-base md:text-base text-dark/60">Signed-in screens show sample data, not real customers.</p>}
+    </div>
+  );
+}
+
 export default function CaseStudy() {
   const { slug } = useParams();
   const p = bySlug(slug);
   if (!p) return <NotFound />;
   const next = nextAfter(slug);
-  const [lead, ...rest] = p.gallery;
   // Long names need a smaller size to stay on one or two lines.
   const long = p.title.length > 11;
 
@@ -101,33 +130,20 @@ export default function CaseStudy() {
                 <dd className="mt-1 font-bold text-lg leading-snug">{v}</dd>
               </div>
             ))}
-            <div>
+            {p.link && <div>
               <dt className="font-inter text-base text-dark/60">Live site</dt>
               <dd className="mt-1 font-bold text-lg leading-snug">
                 <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-purple-ink underline underline-offset-4 hover:text-dark">
                   Open {p.title} <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} strokeWidth={2.5} />
                 </a>
               </dd>
-            </div>
+            </div>}
           </dl>
 
           <Story title="The problem" text={p.problem} />
           <Story title="What I built" text={p.built} />
 
-          <div className="grid md:grid-cols-12 gap-6 md:gap-8 items-start">
-            {lead && <Shot {...lead} alt={`${p.title}: ${lead.caption}`} className={p.mobile ? 'md:col-span-8' : 'md:col-span-12'} />}
-            {p.mobile && (
-              <figure className={lead ? 'md:col-span-4' : 'md:col-span-12'}>
-                <div className="rounded-3xl md:rounded-4xl bg-dark/[0.06] flexCenter p-8 md:p-7">
-                  <img src={p.mobile} alt={`${p.title} on a phone`} loading="lazy" decoding="async" width="390" height="844" className={`block h-auto rounded-[28px] border-[6px] border-dark shadow-xl w-full ${lead ? 'max-w-[230px]' : 'max-w-[280px]'}`} />
-                </div>
-                <figcaption className="mt-3 text-base text-dark/60 font-inter">On a phone.</figcaption>
-              </figure>
-            )}
-            {rest.map((g) => (
-              <Shot key={g.src} {...g} alt={`${p.title}: ${g.caption}`} className={rest.length > 1 ? 'md:col-span-6' : 'md:col-span-12'} />
-            ))}
-          </div>
+          <Gallery p={p} />
         </div>
       </div>
 

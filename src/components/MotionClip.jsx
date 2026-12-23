@@ -5,7 +5,7 @@ import { PauseIcon, PlayIcon } from '@hugeicons/core-free-icons';
 
 /* Silent looping clip. Plays only while on screen, has a pause button, and
    stays on its still picture for people who prefer less motion. */
-export default function MotionClip({ src, poster, label, className = '' }) {
+export default function MotionClip({ src, poster, label, ratio = 'aspect-[16/10]', fill = false, className = '' }) {
   const ref = useRef(null);
   const wanted = useRef(true);
   const [playing, setPlaying] = useState(false);
@@ -29,7 +29,7 @@ export default function MotionClip({ src, poster, label, className = '' }) {
   };
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`${fill ? 'absolute inset-0' : 'relative'} ${className}`}>
       <video
         ref={ref}
         src={src}
@@ -43,13 +43,13 @@ export default function MotionClip({ src, poster, label, className = '' }) {
         aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="block w-full h-auto aspect-[16/10] object-cover object-top"
+        className={`block w-full object-cover object-top ${fill ? 'h-full' : `h-auto ${ratio}`}`}
       />
       <button
         type="button"
         onClick={toggle}
         aria-label={playing ? 'Pause video' : 'Play video'}
-        className="absolute bottom-3 right-3 md:bottom-6 md:right-6 w-11 h-11 md:w-14 md:h-14 rounded-full bg-dark text-accent border border-white/20 flexCenter hover:bg-accent hover:text-dark transition-colors"
+        className="absolute z-10 bottom-3 right-3 md:bottom-6 md:right-6 w-11 h-11 md:w-14 md:h-14 rounded-full bg-dark text-accent border border-white/20 flexCenter hover:bg-accent hover:text-dark transition-colors"
       >
         <HugeiconsIcon icon={playing ? PauseIcon : PlayIcon} size={22} color="currentColor" strokeWidth={2.5} />
       </button>

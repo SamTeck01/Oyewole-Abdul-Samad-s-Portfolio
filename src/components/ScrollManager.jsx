@@ -16,6 +16,7 @@ export default function ScrollManager() {
   const positions = useRef(null);
   const current = useRef('');
   const lastPath = useRef(null);
+  const first = useRef(true);
 
   useEffect(() => {
     history.scrollRestoration = 'manual';
@@ -38,7 +39,11 @@ export default function ScrollManager() {
 
     const samePage = lastPath.current === location.pathname;
     lastPath.current = location.pathname;
-    const saved = positions.current[current.current];
+    // A freshly opened link has no history entry of its own, so an old saved
+    // position must not win over it. Reload and back still restore.
+    const fresh = first.current && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    first.current = false;
+    const saved = fresh ? undefined : positions.current[current.current];
     if (type === 'POP' && saved !== undefined) {
       window.scrollTo({ top: saved, behavior: 'instant' });
       return;

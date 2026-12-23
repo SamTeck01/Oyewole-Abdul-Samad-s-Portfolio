@@ -50,7 +50,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="py-32 bg-dark relative overflow-hidden">
+    <section id="experience" className="scroll-mt-10 py-24 md:py-32 bg-dark relative overflow-hidden">
       {/* Huge Background Icon */}
       <div className="absolute top-0 left-0 opacity-[0.04] -translate-x-1/4 -translate-y-1/4">
         <HugeiconsIcon icon={Briefcase01Icon} size={500} color="#ffffff" strokeWidth={1} />
@@ -64,7 +64,7 @@ export default function Experience() {
           viewport={{ once: true }}
         >
           <h2 className="text-[40px] md:text-[64px] font-black text-white uppercase tracking-tighter leading-tight">
-            EXPERIENCE THAT 💼 <br /> SHIPS PRODUCTS
+            WHERE I&apos;VE <br /> WORKED 💼
           </h2>
         </motion.div>
 
@@ -91,18 +91,18 @@ export default function Experience() {
                     <p className="text-accent text-sm font-black uppercase tracking-widest mt-1">{exp.company}</p>
                   </div>
                 </div>
-                <span className="px-4 py-2 rounded-full border border-white/10 text-white/50 text-[11px] font-black uppercase tracking-widest whitespace-nowrap self-start md:self-auto">
+                <span className="px-4 py-2 rounded-full border border-white/10 text-white/75 text-sm font-black whitespace-nowrap self-start md:self-auto">
                   {exp.period}
                 </span>
               </div>
 
-              <p className="text-white/50 text-base md:text-lg leading-relaxed font-inter mb-6 md:pl-16">
+              <p className="text-white/75 text-base md:text-lg leading-relaxed font-inter mb-6 md:pl-16">
                 {exp.description}
               </p>
 
               <div className="flex flex-wrap gap-2 md:pl-16">
                 {exp.stack.map((s) => (
-                  <span key={s} className="px-3 py-1.5 bg-white/5 rounded-full text-[11px] font-black uppercase text-white/60 tracking-widest">
+                  <span key={s} className="px-3 py-1.5 bg-white/5 rounded-full text-sm font-bold text-white/75">
                     {s}
                   </span>
                 ))}

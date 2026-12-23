@@ -1,27 +1,15 @@
-import { Link } from 'react-router-dom';
+/* eslint-disable react/prop-types */
+import { NavLink } from 'react-router-dom';
 
-// eslint-disable-next-line react/prop-types
-export default function Navbar({ containerStyles, onClick }) {
-  const navLinks = [
-    { title: 'Home', to: '/#home' },
-    { title: 'Services', to: '/#services' },
-    { title: 'Work', to: '/work' },
-    { title: 'About me', to: '/#about' },
-    { title: 'Experience', to: '/#experience' },
-    { title: 'FAQ', to: '/#faq' },
-  ];
+const links = [['Work', '/work'], ['Services', '/services'], ['About', '/about']];
 
+export default function Navbar({ containerStyles, linkStyles = 'text-base', onClick }) {
   return (
-    <nav className={`${containerStyles}`}>
-      {navLinks.map((link, index) => (
-        <Link
-          key={index}
-          to={link.to}
-          onClick={onClick}
-          className="text-white/60 hover:text-white transition-colors font-inter text-sm font-medium relative group"
-        >
-          {link.title}
-        </Link>
+    <nav aria-label="Main" className={containerStyles}>
+      {links.map(([title, to]) => (
+        <NavLink key={to} to={to} onClick={onClick} className={({ isActive }) => `font-bold transition-colors ${linkStyles} ${isActive ? 'text-accent' : 'text-white/75 hover:text-white'}`}>
+          {title}
+        </NavLink>
       ))}
     </nav>
   );
