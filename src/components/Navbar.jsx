@@ -7,7 +7,7 @@ export default function Navbar({ containerStyles, linkStyles = 'text-base', ligh
   return (
     <nav aria-label="Main" className={containerStyles}>
       {links.map(([title, to]) => (
-        <NavLink key={to} to={to} onClick={onClick} className={({ isActive }) => `font-bold transition-colors ${linkStyles} ${isActive ? 'text-accent' : light ? 'text-dark hover:text-moss' : 'text-white/75 hover:text-white'}`}>
+        <NavLink key={to} to={to} onClick={onClick} className={({ isActive }) => `font-bold transition-colors ${linkStyles} ${isActive ? (light ? 'text-moss' : 'text-accent') : light ? 'text-dark hover:text-moss' : 'text-white/75 hover:text-white'}`}>
           {title}
         </NavLink>
       ))}

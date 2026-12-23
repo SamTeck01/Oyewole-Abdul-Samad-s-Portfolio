@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   WhatsappIcon, Linkedin01Icon, Github01Icon, UpworkIcon, MailSend01Icon,
-  BrowserIcon, ShoppingBag03Icon, DashboardSquare02Icon, AiMagicIcon, HelpCircleIcon,
+  BrowserIcon, ShoppingBag03Icon, DashboardSquare02Icon, AiMagicIcon, HelpCircleIcon, SmartPhone01Icon,
 } from '@hugeicons/core-free-icons';
 import { bigTitle } from './ui';
 import { whatsapp } from '../data/services';
 
 const EMAIL = 'samadoye28@gmail.com';
 const kinds = [
-  ['Website', BrowserIcon, 'a website'], ['Online store', ShoppingBag03Icon, 'an online store'], ['Web app', DashboardSquare02Icon, 'a web app'],
+  ['Website', BrowserIcon, 'a website'], ['Online store', ShoppingBag03Icon, 'an online store'], ['Web app', DashboardSquare02Icon, 'a web app'], ['Mobile app', SmartPhone01Icon, 'a mobile app'],
   ['AI product', AiMagicIcon, 'an AI product'], ['Not sure yet', HelpCircleIcon, null],
 ];
 const socials = [
@@ -35,17 +35,17 @@ export default function Connect() {
   ].filter(Boolean).join('\n');
 
   return (
-    <section id="contact" className="scroll-mt-16 bg-accent text-dark py-20 md:py-28">
+    <section id="contact" className="scroll-mt-16 bg-dark text-white py-20 md:py-32">
       <div className="max_padd_container grid lg:grid-cols-[1fr,1.15fr] gap-x-20 gap-y-10">
         <div className="flex flex-col">
           <h2 className={bigTitle}>Tell me what you need</h2>
-          <p className="mt-5 text-dark text-base md:text-[19px] leading-normal max-w-[38ch]">
+          <p className="mt-5 text-white/75 text-base md:text-[19px] leading-normal max-w-[38ch]">
             Four quick answers. It opens WhatsApp with your message already written, and it comes straight to me.
           </p>
           <ul className="mt-8 lg:mt-auto flex flex-wrap gap-1 -ml-2.5">
             {socials.map(([name, url, icon]) => (
               <li key={name}>
-                <a href={url} aria-label={name} {...(url.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="flexCenter w-14 h-14 rounded-full hover:bg-dark hover:text-accent transition-colors">
+                <a href={url} aria-label={name} {...(url.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="flexCenter w-14 h-14 rounded-full hover:bg-accent hover:text-dark transition-colors">
                   <HugeiconsIcon icon={icon} size={34} strokeWidth={1.6} />
                 </a>
               </li>
@@ -55,7 +55,7 @@ export default function Connect() {
 
         <form
           onSubmit={(e) => { e.preventDefault(); window.open(whatsapp(text), '_blank', 'noopener'); }}
-          className="bg-paper rounded-3xl md:rounded-[28px] p-6 md:p-9 flex flex-col gap-7"
+          className="bg-paper text-dark rounded-2xl md:rounded-[20px] p-6 md:p-9 flex flex-col gap-7"
         >
           <fieldset>
             <legend className="font-bold text-base md:text-lg">What are we making?</legend>
@@ -69,7 +69,7 @@ export default function Connect() {
             </div>
           </fieldset>
           <label className="font-bold text-base md:text-lg">What does your business do?
-            <input type="text" maxLength={300} value={v.about} onChange={set('about')} placeholder="We sell land in Oyo and Lagos" className={field} />
+            <input type="text" maxLength={300} value={v.about} onChange={set('about')} placeholder="We run a skincare brand" className={field} />
           </label>
           <div className="grid sm:grid-cols-2 gap-x-4 gap-y-7">
             <label className="font-bold text-base md:text-lg">When do you need it?

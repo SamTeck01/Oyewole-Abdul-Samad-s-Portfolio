@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { HugeiconsIcon } from '@hugeicons/react';
+import DrawIcon from '../components/DrawIcon';
 import FAQ from '../components/FAQ';
 import Process from '../components/Process';
 import Connect from '../components/Connect';
@@ -13,7 +13,7 @@ export default function Services() {
       <section className="bg-dark pt-36 md:pt-44 pb-16 md:pb-28">
         <div className="max_padd_container">
           <h1 className="font-black tracking-[-0.02em] leading-[1.06] text-white text-[36px] md:text-[64px] xl:text-[64px]">
-            Built to feel expensive
+            What I can build for you
           </h1>
           <p className="mt-8 md:mt-12 max-w-2xl text-xl md:text-2xl text-white/80">
             Considered design, smooth motion and fast pages, whatever you need built.
@@ -25,7 +25,7 @@ export default function Services() {
         <div className="max_padd_container">
           {services.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-20 py-20 md:py-32 border-b-2 border-dark/10 last:border-0">
-              <HugeiconsIcon icon={s.icon} size={120} strokeWidth={1} className="-ml-1.5 mb-6 md:mb-8 w-[88px] h-[88px] md:w-[120px] md:h-[120px]" />
+              <DrawIcon icon={s.icon} className="-ml-1.5 mb-6 md:mb-8 w-[88px] h-[88px] md:w-[120px] md:h-[120px]" />
               <h2 id={`${s.id}-title`} className="font-black tracking-[-0.02em] leading-[1.06] text-[36px] md:text-[56px] mb-8 md:mb-12">{s.title}</h2>
               <div className="grid lg:grid-cols-12 gap-x-12 gap-y-10">
                 <div className="lg:col-span-7">

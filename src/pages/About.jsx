@@ -4,8 +4,9 @@ import Connect from '../components/Connect';
 import { Button, Reveal } from '../components/ui';
 
 const skills = [
-  ['Front end', 'React, Next.js, TypeScript, Tailwind CSS'],
-  ['Back end', 'Node.js, REST APIs, Supabase, Appwrite, PostgreSQL'],
+  ['Languages', 'JavaScript, TypeScript, SQL, Dart'],
+  ['Front end', 'React, Next.js, Tailwind CSS, Vite'],
+  ['Back end', 'Node.js, Express, REST APIs, PostgreSQL, MongoDB, Supabase, Firebase, Appwrite'],
   ['3D and motion', 'Three.js, WebGL, Framer Motion'],
   ['AI', 'LLMs, document search with pgvector'],
   ['Mobile', 'React Native, Flutter'],
@@ -22,7 +23,7 @@ export default function About() {
               I sweat the small stuff
             </h1>
             <p className="mt-8 md:mt-10 max-w-xl text-xl md:text-2xl text-white/80">
-              I&apos;m Abdul Samad Oyewole, a full-stack developer in Nigeria. I founded Tiqra and lead the front end at Food Bridge.
+              I&apos;m Abdul Samad Oyewole, a full-stack developer. Most of my work is front end. I founded Tiqra and lead the front end at Food Bridge.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Button to="/work">See my work</Button>

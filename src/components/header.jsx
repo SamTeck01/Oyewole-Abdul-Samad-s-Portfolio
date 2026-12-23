@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { Link, useLocation } from 'react-router-dom';
 import Navbar from './Navbar.jsx';
 import { useState, useEffect } from 'react';
@@ -9,6 +10,11 @@ import {
   Cancel01Icon
 } from '@hugeicons/core-free-icons';
 import { whatsapp } from '../data/services';
+
+/* A caret and a cursor: an A, the way a developer types it. */
+const Mark = ({ className }) => (
+  <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" className={`shrink-0 ${className}`}><path d="M25.5 9h13L60 55H46.5L32 23.500 17.500 55H4Z" /><path d="M25 45h14v10H25z" /></svg>
+);
 
 export default function Header() {
   const [menuOpened, setMenuOpened] = useState(false);
@@ -22,19 +28,20 @@ export default function Header() {
   }, []);
 
   const { pathname } = useLocation();
-  // The home hero is light, so the bar uses dark text until you scroll.
-  const light = pathname === '/' && !scrolled && !menuOpened;
+  // Home starts light. Other pages start dark and turn light on scroll.
+  const light = (pathname === '/' || scrolled) && !menuOpened;
   const contact = ['/services', '/about'].includes(pathname) ? `${pathname}#contact` : '/#contact';
 
   const toggleMenu = () => setMenuOpened(!menuOpened);
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-dark py-3' : menuOpened ? 'bg-dark py-6' : 'bg-transparent py-6'}`}>
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${menuOpened ? 'bg-dark py-3' : scrolled ? 'bg-paper py-3 border-b border-dark/10' : 'bg-transparent py-6'}`}>
       <div className="max_padd_container flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-1 group">
+        <Link to="/" className="flex items-center gap-2 md:gap-2.5 group">
+          <Mark className={`w-8 h-8 md:w-9 md:h-9 ${light ? 'text-dark' : 'text-accent'}`} />
           <motion.span
-            className={`block text-[17px] min-[360px]:text-lg md:text-[22px] font-outfit font-black tracking-[-0.03em] ${light ? 'text-dark' : 'text-white'}`}
+            className={`sr-only min-[350px]:not-sr-only whitespace-nowrap min-[350px]:!whitespace-nowrap text-lg md:text-[22px] font-outfit font-black tracking-[-0.03em] ${light ? 'text-dark' : 'text-white'}`}
             whileHover={{ y: -1 }}
           >
             Abdul Samad
@@ -47,10 +54,10 @@ export default function Header() {
         {/* Buttons */}
         <div className="flex items-center gap-x-4">
           {/* Phones go straight to WhatsApp; computers go to the contact section. */}
-          <a href={whatsapp("Hi Abdul Samad, I'd like to talk about a project.")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="md:hidden inline-flex items-center gap-2 h-11 px-4 rounded-full bg-accent text-dark font-black text-sm">
+          <a href={whatsapp("Hi Abdul Samad, I'd like to talk about a project.")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className={`md:hidden inline-flex items-center gap-2 h-11 px-3 min-[360px]:px-4 rounded-full font-black text-sm ${light ? 'bg-dark text-white' : 'bg-accent text-dark'}`}>
             <HugeiconsIcon icon={WhatsappIcon} size={20} color="currentColor" strokeWidth={2.4} /> Chat
           </a>
-          <Link to={contact} className={`hidden md:inline-flex items-center h-[52px] px-7 rounded-full font-black text-base transition-colors duration-300 ${light ? 'bg-dark text-white hover:bg-accent hover:text-dark' : 'bg-accent text-dark hover:bg-white'}`}>
+          <Link to={contact} className={`hidden md:inline-flex items-center h-12 px-6 rounded-full font-black text-base transition-colors duration-300 ${light ? 'bg-dark text-white hover:bg-accent hover:text-dark' : 'bg-accent text-dark hover:bg-white'}`}>
             Start a project
           </Link>
 

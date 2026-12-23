@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: "#15180C",
+        dark: "#13150D",
         accent: "#CDD74E", // sleeve green
-        paper: "#EDEFE2", // pale sage cloth
+        paper: "#F5F5EF", // pale sage cloth
         // Accent dark enough for small text on paper
         moss: "#565E12",
         primary: "#FDFDFD",
@@ -24,10 +24,10 @@ export default {
         inter: ["Zalando Sans", "Arial", "sans-serif"],
       },
       fontWeight: {
-        black: "600",
-        extrabold: "600",
-        bold: "600",
-        semibold: "600",
+        black: "500",
+        extrabold: "500",
+        bold: "500",
+        semibold: "500",
         medium: "500",
         regular: "400",
       },

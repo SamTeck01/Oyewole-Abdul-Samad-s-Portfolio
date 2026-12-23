@@ -18,9 +18,9 @@ export const services = [
     work: ['tintashift', 'fancelux', 'toyes'],
   },
   {
-    id: 'apps', icon: DashboardSquare02Icon, title: 'Web apps', short: 'Learning platforms, booking systems, shop tills and the dashboards your team lives in.',
-    pitch: 'Learning platforms, booking systems, admin panels and SaaS products, from the database to the last pixel.',
-    includes: ['User accounts', 'Admin dashboards', 'Database and APIs', 'Bookings, courses and payments'],
+    id: 'apps', icon: DashboardSquare02Icon, title: 'Web and mobile apps', short: 'Learning platforms, booking systems and shop tills, in React, React Native and Flutter.',
+    pitch: 'Learning platforms, booking systems, admin panels and SaaS products for web and phones, from the database to the last pixel.',
+    includes: ['Web, Android and iOS', 'User accounts and dashboards', 'Database and APIs', 'Bookings, courses and payments'],
     work: ['excel', 'gtech', 'vemu'],
   },
   {

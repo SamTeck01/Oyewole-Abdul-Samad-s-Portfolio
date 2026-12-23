@@ -2,8 +2,8 @@ import { projects, bySlug } from './projects';
 
 export const SITE = 'https://abdul-samads-portfolio.vercel.app';
 const home = {
-  title: 'Abdul Samad Oyewole | Web Developer for Websites, Stores & Web Apps',
-  description: 'Full-stack developer in Nigeria building fast business websites, e-commerce stores, dashboards and AI tools with React and Next.js. See 20+ projects and get a free quote.',
+  title: 'Abdul Samad Oyewole | Full-Stack Developer, React and Next.js',
+  description: 'Full-stack developer, front end first. Websites, web apps and mobile apps in React, Next.js, TypeScript, React Native and Flutter. See 20+ projects and get a free quote.',
 };
 
 /* One source for page titles: used by the prerender (static HTML) and by the
@@ -21,7 +21,7 @@ export function metaFor(pathname) {
   };
   if (path === '/about') return {
     title: 'About | Abdul Samad Oyewole', path, image: '/og-image.jpg',
-    description: 'Abdul Samad Oyewole is a full-stack developer in Nigeria and the founder of Tiqra. Experience, tools and CV.',
+    description: 'Abdul Samad Oyewole is a full-stack developer and the founder of Tiqra. Experience, tools and CV.',
   };
   const p = path.startsWith('/work/') && bySlug(path.slice(6));
   if (p) return { title: `${p.title} case study | Abdul Samad Oyewole`, description: p.lead, path, image: `/og/${p.slug}.jpg` };

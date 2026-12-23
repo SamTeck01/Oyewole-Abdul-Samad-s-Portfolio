@@ -1,6 +1,6 @@
 # Abdul Samad Oyewole
 
-> Full-stack web developer and technical founder based in Nigeria, working with clients in Nigeria and worldwide. Designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript. 20+ projects built. Open to freelance projects and full-time roles.
+> Full-stack web developer and technical founder, working with clients worldwide. Designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript. 20+ projects built. Open to freelance projects and full-time roles.
 
 - Website: https://abdul-samads-portfolio.vercel.app/
 - Email: samadoye28@gmail.com

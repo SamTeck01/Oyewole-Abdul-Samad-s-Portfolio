@@ -45,7 +45,7 @@ export default function HeroFilm() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl md:rounded-[36px] bg-dark aspect-[4/5] md:aspect-video">
+    <div className="relative overflow-hidden rounded-2xl md:rounded-[24px] bg-dark shadow-[0_50px_100px_-40px_rgba(19,21,13,.6)] aspect-[4/5] md:aspect-video">
       <picture>
         <source media={PHONE} srcSet={tallStill} />
         {/* eslint-disable-next-line react/no-unknown-property */}

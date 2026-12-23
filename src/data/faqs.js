@@ -12,12 +12,12 @@ export const faqs = [
     a: 'Timelines depend on scope and are agreed upfront with your quote. During the build you get regular updates and a live preview link, so you can see progress at any time before launch.',
   },
   {
-    q: 'Do you work with clients outside Nigeria?',
-    a: 'Yes. Abdul Samad works with clients in Nigeria and internationally, fully remotely, communicating over WhatsApp, email and video calls.',
+    q: 'Do you work with clients in other countries?',
+    a: 'Yes. Abdul Samad works with clients worldwide, fully remotely, communicating over WhatsApp, email and video calls.',
   },
   {
     q: 'What technologies do you use?',
-    a: 'React, Next.js and TypeScript for the frontend; Tailwind CSS for styling; Node.js, Supabase, Appwrite and PostgreSQL for backends and databases; pgvector and LLMs for AI features; Three.js and WebGL for 3D; and Vercel for hosting and deployment.',
+    a: 'React, Next.js and TypeScript for the frontend; Tailwind CSS for styling; Node.js, Express, PostgreSQL, MongoDB, Supabase, Firebase and Appwrite for backends and databases; React Native and Flutter for mobile apps; pgvector and LLMs for AI features; Three.js and WebGL for 3D; and Vercel for hosting and deployment.',
   },
   {
     q: 'Can you add AI or automation to my business?',
@@ -37,6 +37,6 @@ export const faqs = [
   },
   {
     q: 'What does Abdul Samad Oyewole do?',
-    a: 'Abdul Samad Oyewole is a full-stack web developer and technical founder based in Nigeria. He designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript, and has built 20+ projects for clients and his own ventures.',
+    a: 'Abdul Samad Oyewole is a full-stack web developer and technical founder. He designs and builds business websites, e-commerce stores, web apps, admin dashboards and AI tools with React, Next.js and TypeScript, and has built 20+ projects for clients and his own ventures.',
   },
 ];
