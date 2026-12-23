@@ -13,39 +13,27 @@ function Logo({ id, color, delay = 0, className }) {
   );
 }
 
-/* Front end takes the most room because it is most of what I do. */
+const main = ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Node.js', 'PostgreSQL', 'Supabase', 'React Native', 'Flutter', 'Figma'];
+const tools = [...stack.front, ...stack.rest.flatMap(([, items]) => items)].filter(([name]) => main.includes(name));
+
+/* One quiet strip. The full list is on About. */
 export default function Stack() {
   return (
     <section id="stack" className="scroll-mt-16 bg-paper text-dark pb-24 md:pb-32">
       <div className="max_padd_container">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 mb-10 md:mb-14">
-          <h2 className={bigTitle}>What I code with</h2>
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 mb-9 md:mb-12">
+          <h2 className={bigTitle}>What I build with</h2>
           <a href="https://github.com/SamTeck01" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 py-3 font-bold text-base md:text-[17px] underline underline-offset-[5px] decoration-2 decoration-dark/30 hover:decoration-dark">
             <HugeiconsIcon icon={Github01Icon} size={26} strokeWidth={1.8} />See my GitHub
           </a>
         </div>
-        <h3 className="font-black text-[22px] md:text-2xl">Front end</h3>
-        <ul className="mt-8 md:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-10 md:gap-y-14">
-          {stack.front.map(([name, id, color], i) => (
-            <li key={name} className="group flex flex-col gap-4 md:gap-5 font-bold text-base md:text-lg">
-              <Logo id={id} color={color} delay={(i % 4) * 0.12} className="w-14 h-14 md:w-[92px] md:h-[92px]" />{name}
+        <ul className="flex flex-wrap gap-x-7 gap-y-5 md:gap-x-11 md:gap-y-8">
+          {tools.map(([name, id, color], i) => (
+            <li key={name} className="group flex items-center gap-2.5 md:gap-3.5 font-bold text-base md:text-xl">
+              <Logo id={id} color={color} delay={(i % 7) * 0.06} className="w-7 h-7 md:w-10 md:h-10" />{name}
             </li>
           ))}
         </ul>
-        <div className="mt-14 md:mt-20 pt-10 md:pt-12 border-t border-dark/15 grid lg:grid-cols-[2fr,1fr,1fr] gap-x-12 gap-y-12">
-          {stack.rest.map(([title, items]) => (
-            <div key={title}>
-              <h3 className="font-black text-[22px] md:text-2xl">{title}</h3>
-              <ul className={`mt-6 grid grid-cols-2 gap-x-6 gap-y-5 ${title === 'Back end' ? '' : 'lg:grid-cols-1'}`}>
-                {items.map(([name, id, color], i) => (
-                  <li key={name} className="group flex items-center gap-3 md:gap-3.5 font-bold text-base md:text-[17px]">
-                    <Logo id={id} color={color} delay={i * 0.06} className="w-8 h-8 md:w-9 md:h-9" />{name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

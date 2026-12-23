@@ -25,8 +25,8 @@ export default function Home() {
       <Hero />
       <FeaturedWork />
       <MoreWork />
-      <Stack />
       <Playground />
+      <Stack />
       <ServicesTeaser />
       <Process />
       <ClientAsks />

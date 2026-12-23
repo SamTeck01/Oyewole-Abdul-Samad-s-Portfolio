@@ -19,7 +19,7 @@ export default function Hero() {
           <span className="block overflow-hidden pb-[.16em] -mb-[.16em]"><span className="line-up block [animation-delay:.09s]">a <Role /> developer.</span></span>
         </h1>
         <p className="rise [animation-delay:.25s] mx-auto mt-5 md:mt-7 max-w-[46ch] text-dark/75 text-base md:text-[19px] leading-normal text-pretty">
-          I write React, Next.js and TypeScript most days, and I care how every screen feels in your hand.
+          I design and build websites and apps that look good, feel smooth and bring you customers.
         </p>
         <div className="rise [animation-delay:.33s] mt-7 md:mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
           <Button to="/work" tone="dark" className="!px-4 min-[360px]:!px-5 sm:!px-8 !gap-2 sm:!gap-3 max-[359px]:!text-sm">See my work</Button>

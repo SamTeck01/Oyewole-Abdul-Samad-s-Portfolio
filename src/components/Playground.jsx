@@ -116,8 +116,8 @@ function DrawCalls() {
   return (
     <div ref={box} className="rounded-2xl md:rounded-[20px] h-[340px] sm:h-[420px] lg:h-[480px] bg-[#1E2C2A] text-paper p-6 md:p-8 flex flex-col">
       <div className="flex items-start justify-between gap-4">
-        <p className="text-paper text-base md:text-[17px] leading-snug"><span aria-hidden="true" className="block font-outfit font-black text-[44px] md:text-[60px] leading-none tracking-[-0.045em]">{count}</span><span className="sr-only">{fast ? AFTER : BEFORE}</span> draw calls a frame</p>
-        <div role="group" aria-label="Compare draw calls" className="flex rounded-full bg-white/10 p-1">
+        <p className="text-paper text-base md:text-[17px] leading-snug"><span aria-hidden="true" className="block font-outfit font-black text-[44px] md:text-[60px] leading-none tracking-[-0.045em]">{count}</span><span className="sr-only">{fast ? AFTER : BEFORE}</span> jobs for the phone</p>
+        <div role="group" aria-label="Compare before and after" className="flex rounded-full bg-white/10 p-1">
           {[['Before', false], ['After', true]].map(([t, v]) => (
             <button key={t} type="button" aria-pressed={fast === v} onClick={() => setFast(v)} className={`h-11 px-4 md:px-5 rounded-full font-bold text-[15px] transition-colors ${ring} ${fast === v ? 'bg-accent text-dark' : 'hover:bg-white/10'}`}>{t}</button>
           ))}
@@ -195,10 +195,10 @@ export default function Playground() {
     <section id="play" aria-labelledby="play-title" className="scroll-mt-16 bg-paper text-dark pb-24 md:pb-32">
       <div className="max_padd_container">
         <h2 id="play-title" className={bigTitle}>Play with my work</h2>
-        <p className="mt-4 mb-10 md:mb-14 max-w-[52ch] text-dark/75 text-base md:text-[19px] leading-normal">Small working pieces from three real projects.</p>
+        <p className="mt-4 mb-10 md:mb-14 max-w-[52ch] text-dark/75 text-base md:text-[19px] leading-normal">Small working pieces from three real projects. Tap around.</p>
         <div className="grid md:grid-cols-12 gap-x-6 gap-y-12">
-          <div className="md:col-span-7 min-w-0"><Shades /><Caption title="Pick a shade" to="/work/tintashift" name="TintaShift">On the real store a small shader makes every colour from the same photos, so there is no photo per shade.</Caption></div>
-          <div className="md:col-span-5 min-w-0"><DrawCalls /><Caption title="Make a 3D lab run on a phone" to="/work/labbridge" name="LabBridge">Each dot is something the phone had to draw, every frame. I cut 936 down to about 110.</Caption></div>
+          <div className="md:col-span-7 min-w-0"><Shades /><Caption title="Pick a shade" to="/work/tintashift" name="TintaShift">Shoppers see the nails in every colour before they buy. Tap one.</Caption></div>
+          <div className="md:col-span-5 min-w-0"><DrawCalls /><Caption title="A science lab that fits in a phone" to="/work/labbridge" name="LabBridge">Each dot is work the phone does to show the 3D lab. I cut it by more than eight times, so cheap phones can run it too.</Caption></div>
           <div className="md:col-span-12 min-w-0"><Till /></div>
         </div>
       </div>

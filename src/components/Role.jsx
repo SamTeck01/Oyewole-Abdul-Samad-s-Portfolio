@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { calm } from './motion';
 
-const roles = ['full-stack', 'front-end', 'React', 'mobile app'];
+const roles = ['full-stack', 'website', 'mobile app'];
 const TURNS = roles.length * 2;
 const ease = [0.16, 1, 0.3, 1];
 

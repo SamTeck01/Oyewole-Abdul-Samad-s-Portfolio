@@ -39,7 +39,6 @@ export default function WorkTile({ project: p, wide }) {
             <Link to={p.path} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-4 focus-visible:after:outline-moss">{p.title}</Link>
           </h3>
           <p className="mt-2 text-dark/75 text-base md:text-[17px] leading-snug max-w-[44ch]">{line}</p>
-          <p className="mt-2 text-dark/65 text-[15px] md:text-[15px] leading-snug">{p.tags.join(', ')}</p>
         </div>
         <HugeiconsIcon icon={ArrowUpRight01Icon} size={32} strokeWidth={1.8} className="shrink-0 transition-transform duration-500 group-hover:rotate-45" />
       </div>
