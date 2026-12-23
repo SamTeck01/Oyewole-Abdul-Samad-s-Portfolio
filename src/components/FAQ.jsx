@@ -18,16 +18,16 @@ export default function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-10 py-24 md:py-32 bg-white text-dark">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-10 py-24 md:py-32 bg-paper text-dark">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="max_padd_container grid lg:grid-cols-[0.8fr,1.2fr] gap-16">
         <div>
-          <h2 id="faq-title" className="text-[44px] md:text-[88px] font-black uppercase tracking-tighter leading-[1.05]">
-            FAQ 🤔
+          <h2 id="faq-title" className="text-[36px] md:text-[56px] font-black tracking-[-0.02em] leading-[1.05]">
+            FAQ
           </h2>
           <p className="mt-6 text-dark/60 leading-relaxed max-w-md">
             Don&apos;t see your question?{' '}
-            <a href="https://wa.me/2349023036748" target="_blank" rel="noreferrer" className="font-bold text-purple-ink underline underline-offset-4">
+            <a href="https://wa.me/2349023036748" target="_blank" rel="noreferrer" className="font-bold text-moss underline underline-offset-4">
               Ask me on WhatsApp
             </a>
             .
@@ -46,7 +46,7 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-a-${i}`}
                     onClick={() => setOpen(isOpen ? -1 : i)}
-                    className="w-full flex items-center justify-between gap-6 py-6 text-left font-black text-lg md:text-xl tracking-tight hover:text-purple transition-colors"
+                    className="w-full flex items-center justify-between gap-6 py-6 text-left font-black text-lg md:text-xl tracking-[-0.02em] hover:text-moss transition-colors"
                   >
                     {q}
                     <HugeiconsIcon

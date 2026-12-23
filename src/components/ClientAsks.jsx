@@ -12,10 +12,10 @@ const asks = [
 
 export default function ClientAsks() {
   return (
-    <section id="clients" className="pb-24 md:pb-36 bg-white text-dark">
+    <section id="clients" className="pb-24 md:pb-36 bg-paper text-dark">
       <div className="max_padd_container">
-        <h2 className="text-[44px] md:text-[80px] xl:text-[104px] font-black uppercase tracking-tighter leading-[0.95] mb-14 md:mb-20">
-          They asked 👋<br />I shipped
+        <h2 className="text-[36px] md:text-[56px] xl:text-[64px] font-black tracking-[-0.02em] leading-[1.06] mb-14 md:mb-20">
+          They asked, I shipped
         </h2>
         <div className="grid md:grid-cols-2 gap-5 md:gap-6">
           {asks.map((a, i) => (
@@ -25,10 +25,10 @@ export default function ClientAsks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
-              className="rounded-4xl bg-dark p-8 md:p-10 flex flex-col"
+              className="rounded-3xl bg-dark p-7 md:p-8 flex flex-col"
             >
-              <h3 className="text-accent font-black text-xl mb-6">{a.client}</h3>
-              <p className="font-outfit font-bold text-white text-2xl md:text-[32px] leading-tight md:leading-[1.12] tracking-tight mb-8">{a.ask}</p>
+              <h3 className="text-accent font-bold text-base mb-4">{a.client}</h3>
+              <p className="font-bold text-white text-xl md:text-2xl leading-snug tracking-[-0.01em] mb-8">{a.ask}</p>
               <p className="text-white/70 border-t border-white/15 pt-6 mt-auto">{a.shipped}</p>
               <Link to={`/work/${a.slug}`} aria-label={`See the ${a.client} project`} className="mt-5 self-start font-bold text-white underline underline-offset-4 decoration-accent decoration-2 hover:text-accent">See the project</Link>
             </motion.div>

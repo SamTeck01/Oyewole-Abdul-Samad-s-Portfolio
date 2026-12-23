@@ -23,14 +23,14 @@ function Reveal({ children, className = '' }) {
   );
 }
 
-const h2 = 'text-[34px] md:text-[50px] font-black uppercase tracking-tighter leading-[0.98]';
+const h2 = 'text-[34px] md:text-[36px] font-black tracking-[-0.02em] leading-[1.06]';
 
 function Story({ title, text: [headline, body] }) {
   return (
     <div className="grid md:grid-cols-12 gap-x-12 gap-y-6">
       <h2 className={`${h2} md:col-span-4 md:sticky md:top-28 self-start`}>{title}</h2>
       <Reveal className="md:col-span-8 max-w-3xl">
-        <p className="font-outfit font-semibold text-dark text-2xl md:text-4xl leading-tight md:leading-[1.18] tracking-tight">{headline}</p>
+        <p className="font-semibold text-dark text-2xl md:text-4xl leading-tight md:leading-[1.18] tracking-[-0.02em]">{headline}</p>
         <p className="mt-6 text-dark/70 leading-relaxed md:leading-relaxed">{body}</p>
       </Reveal>
     </div>
@@ -95,7 +95,7 @@ export default function CaseStudy() {
             <span aria-hidden="true"> / </span>
             <span aria-current="page">{p.title}</span>
           </nav>
-          <h1 className={`font-black uppercase text-white leading-[0.86] tracking-[-0.055em] text-balance ${long ? 'text-[clamp(46px,10vw,150px)]' : 'text-[clamp(56px,13vw,196px)]'}`}>
+          <h1 className={`font-black text-white leading-[1.06] tracking-[-0.02em] text-balance ${long ? 'text-[clamp(36px,5vw,64px)]' : 'text-[clamp(40px,6vw,76px)]'}`}>
             {p.title}
           </h1>
           <div className="mt-8 md:mt-10 mb-12 md:mb-14 grid md:grid-cols-12 gap-6 md:gap-12 md:items-end">
@@ -108,7 +108,7 @@ export default function CaseStudy() {
           </div>
         </div>
         {/* The screenshot sits half on black, half on white */}
-        <div className="bg-[linear-gradient(to_bottom,#080808_55%,#fff_55%)]">
+        <div className="bg-[linear-gradient(to_bottom,#0C0D09_55%,#EDEFE2_55%)]">
           <div className="max_padd_container">
             <div className="rounded-3xl md:rounded-5xl overflow-hidden border border-white/15 shadow-2xl bg-dark">
               {p.video ? (
@@ -121,7 +121,7 @@ export default function CaseStudy() {
         </div>
       </header>
 
-      <div className="bg-white text-dark">
+      <div className="bg-paper text-dark">
         <div className="max_padd_container py-16 md:py-24 space-y-20 md:space-y-32">
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 border-t-2 border-dark pt-6">
             {[['Role', p.role], ['Year', p.year], ['Built with', p.tags.join(', ')]].map(([k, v]) => (
@@ -133,7 +133,7 @@ export default function CaseStudy() {
             {p.link && <div>
               <dt className="font-inter text-base text-dark/60">Live site</dt>
               <dd className="mt-1 font-bold text-lg leading-snug">
-                <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-purple-ink underline underline-offset-4 hover:text-dark">
+                <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-moss underline underline-offset-4 hover:text-dark">
                   Open {p.title} <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} strokeWidth={2.5} />
                 </a>
               </dd>
@@ -150,10 +150,10 @@ export default function CaseStudy() {
       {p.hard && (
         <section className="bg-dark py-20 md:py-32">
           <div className="max_padd_container">
-            <h2 className={`${h2} text-white mb-10 md:mb-14`}>Hard parts 🔧</h2>
+            <h2 className={`${h2} text-white mb-10 md:mb-14`}>Hard parts</h2>
             {p.hard.map(([title, text]) => (
               <div key={title} className="grid md:grid-cols-2 gap-x-12 gap-y-3 py-7 border-t border-white/15">
-                <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none text-white">{title}</h3>
+                <h3 className="text-2xl md:text-3xl font-black tracking-[-0.02em] leading-none text-white">{title}</h3>
                 <p className="text-white/70 leading-relaxed md:leading-relaxed">{text}</p>
               </div>
             ))}
@@ -162,14 +162,14 @@ export default function CaseStudy() {
       )}
 
       {p.numbers && (
-        <section className="bg-white text-dark py-20 md:py-32">
+        <section className="bg-paper text-dark py-20 md:py-32">
           <div className="max_padd_container">
             <h2 className={`${h2} mb-10 md:mb-14`}>In numbers</h2>
             <dl className="flex flex-col md:flex-row gap-5">
               {p.numbers.map(([n, label]) => (
                 <div key={label} className="flex-1 flex flex-col-reverse justify-end bg-dark rounded-4xl p-8 md:p-9">
                   <dt className="font-inter text-lg text-white/70 leading-snug">{label}</dt>
-                  <dd className="mb-4 font-black text-accent text-[42px] lg:text-[58px] tracking-tighter leading-none">{n}</dd>
+                  <dd className="mb-4 font-black text-accent text-[32px] lg:text-[42px] tracking-[-0.02em] leading-none">{n}</dd>
                 </div>
               ))}
             </dl>
@@ -181,7 +181,7 @@ export default function CaseStudy() {
         <div className="max_padd_container grid md:grid-cols-12 gap-10 md:gap-14 items-center">
           <div className="md:col-span-5">
             <p>Next project</p>
-            <h2 className="mt-3 mb-8 text-[40px] md:text-[64px] font-black uppercase tracking-tighter leading-[0.92] text-white">
+            <h2 className="mt-3 mb-8 text-[32px] md:text-[48px] font-black tracking-[-0.02em] leading-[1.06] text-white">
               <Link to={next.path} className="hover:text-accent transition-colors">{next.title}</Link>
             </h2>
             <div className="flex flex-wrap gap-3">

@@ -5,18 +5,19 @@ import { bigTitle } from './ui';
 import { services } from '../data/services';
 import { bySlug } from '../data/projects';
 
-/* Four big rows. On a mouse, a real project slides in behind the arrow. */
+/* Four rows. On a mouse, a real project slides in behind the arrow. */
 export default function ServicesTeaser() {
   return (
-    <section id="services" className="bg-dark py-24 md:py-36">
+    <section id="services" className="bg-dark py-24 md:py-28">
       <div className="max_padd_container">
-        <h2 className={`${bigTitle} text-white mb-12 md:mb-20`}>What I build 🚀</h2>
+        <h2 className={`${bigTitle} text-white mb-12 md:mb-20`}>What I build</h2>
         <ul className="border-b border-white/15">
           {services.map((s) => (
             <li key={s.id} className="border-t border-white/15">
               <Link to={`/services#${s.id}`} className="group relative flex items-center justify-between gap-6 py-7 md:py-10 text-white">
-                <span className="lg:w-[52%] transition-transform duration-500 ease-out lg:group-hover:translate-x-4">
-                  <span className="block font-black uppercase tracking-tighter leading-none text-[32px] md:text-[60px] transition-colors duration-300 group-hover:text-accent">{s.title}</span>
+                <HugeiconsIcon icon={s.icon} size={30} strokeWidth={1.8} className="shrink-0 text-accent" />
+                <span className="flex-1 lg:flex-none lg:w-[44%] transition-transform duration-500 ease-out lg:group-hover:translate-x-4">
+                  <span className="block font-black tracking-[-0.02em] leading-none text-[32px] md:text-[42px] transition-colors duration-300 group-hover:text-accent">{s.title}</span>
                   <span className="lg:hidden block mt-3 font-inter text-base text-white/70">{s.short}</span>
                 </span>
                 <span className="hidden lg:block flex-1 font-inter text-xl text-white/70">{s.short}</span>

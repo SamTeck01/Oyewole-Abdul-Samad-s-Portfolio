@@ -13,8 +13,8 @@ export default function Work() {
     <>
       <section className="bg-dark pt-36 md:pt-48 pb-16 md:pb-24">
         <div className="max_padd_container">
-          <h1 className="text-[52px] md:text-[120px] font-black uppercase tracking-tighter leading-[0.88] text-white">
-            All my 🍯work
+          <h1 className="text-[36px] md:text-[64px] font-black tracking-[-0.02em] leading-[1.06] text-white">
+            All my work
           </h1>
           <p className="mt-8 max-w-2xl">
             {projects.length} projects for clients, for teams and of my own. Open any of them to see the problem, what I built and how it looks.
@@ -22,7 +22,7 @@ export default function Work() {
         </div>
       </section>
 
-      <section className="bg-white text-dark pt-10 md:pt-14 pb-24 md:pb-32">
+      <section className="bg-paper text-dark pt-10 md:pt-14 pb-24 md:pb-32">
         <div className="max_padd_container">
           <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2 md:gap-3 mb-14 md:mb-20">
             {categories.map((c) => (

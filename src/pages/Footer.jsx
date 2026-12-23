@@ -30,7 +30,7 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-2 text-white/60 text-base">
-          Made with <HugeiconsIcon icon={FavouriteIcon} size={14} color="#C3FF2E" strokeWidth={2} /> in Nigeria
+          Made with <HugeiconsIcon icon={FavouriteIcon} size={14} color="#CDD74E" strokeWidth={2} /> in Nigeria
         </div>
       </div>
     </footer>

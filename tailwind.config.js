@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: "#080808",
-        accent: "#C3FF2E", // Lime green
-        purple: "#A855F7",
-        // Same hue, dark enough for small text on white (6.6:1)
-        "purple-ink": "#7E22CE",
+        dark: "#0C0D09",
+        accent: "#CDD74E", // sleeve green
+        paper: "#EDEFE2", // pale sage cloth
+        // Accent dark enough for small text on paper
+        moss: "#565E12",
         primary: "#FDFDFD",
         gray: {
           900: "#111111",
@@ -20,13 +20,13 @@ export default {
         },
       },
       fontFamily: {
-        outfit: ["Outfit", "sans-serif"],
-        inter: ["Inter", "sans-serif"],
+        outfit: ["Melodrama", "Georgia", "serif"],
+        inter: ["General Sans", "Arial", "sans-serif"],
       },
       fontWeight: {
-        black: "900",
-        extrabold: "800",
-        bold: "700",
+        black: "700",
+        extrabold: "600",
+        bold: "600",
         semibold: "600",
         medium: "500",
         regular: "400",

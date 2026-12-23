@@ -63,8 +63,8 @@ export default function Experience() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-[40px] md:text-[64px] font-black text-white uppercase tracking-tighter leading-tight">
-            WHERE I&apos;VE <br /> WORKED 💼
+          <h2 className="text-[32px] md:text-[48px] font-black text-white tracking-[-0.02em] leading-tight">
+            Where I&apos;ve worked
           </h2>
         </motion.div>
 
@@ -87,8 +87,8 @@ export default function Experience() {
                     <HugeiconsIcon icon={Briefcase01Icon} size={24} className="text-accent group-hover:text-dark transition-colors duration-300" strokeWidth={2} />
                   </div>
                   <div>
-                    <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight">{exp.role}</h3>
-                    <p className="text-accent text-sm font-black uppercase tracking-widest mt-1">{exp.company}</p>
+                    <h3 className="text-xl md:text-2xl font-black text-white tracking-[-0.02em] leading-tight">{exp.role}</h3>
+                    <p className="text-accent text-sm font-black mt-1">{exp.company}</p>
                   </div>
                 </div>
                 <span className="px-4 py-2 rounded-full border border-white/10 text-white/75 text-sm font-black whitespace-nowrap self-start md:self-auto">
