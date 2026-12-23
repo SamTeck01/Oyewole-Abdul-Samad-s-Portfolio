@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { bigTitle } from './ui';
 
 /* Real requests from real projects, in my words, not client quotes.
    When clients send approved quotes, they can go here with name and role. */
@@ -12,28 +12,18 @@ const asks = [
 
 export default function ClientAsks() {
   return (
-    <section id="clients" className="pb-24 md:pb-36 bg-paper text-dark">
+    <section id="clients" className="pb-24 md:pb-32 bg-paper text-dark">
       <div className="max_padd_container">
-        <h2 className="text-[36px] md:text-[56px] xl:text-[64px] font-black tracking-[-0.02em] leading-[1.06] mb-14 md:mb-20">
-          They asked, I shipped
-        </h2>
-        <div className="grid md:grid-cols-2 gap-5 md:gap-6">
-          {asks.map((a, i) => (
-            <motion.div
-              key={a.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
-              className="rounded-3xl bg-dark p-7 md:p-8 flex flex-col"
-            >
-              <h3 className="text-accent font-bold text-base mb-4">{a.client}</h3>
-              <p className="font-bold text-white text-xl md:text-2xl leading-snug tracking-[-0.01em] mb-8">{a.ask}</p>
-              <p className="text-white/70 border-t border-white/15 pt-6 mt-auto">{a.shipped}</p>
-              <Link to={`/work/${a.slug}`} aria-label={`See the ${a.client} project`} className="mt-5 self-start font-bold text-white underline underline-offset-4 decoration-accent decoration-2 hover:text-accent">See the project</Link>
-            </motion.div>
+        <h2 className={`${bigTitle} mb-8 md:mb-10`}>They asked, I shipped</h2>
+        <ul className="border-b border-dark/15">
+          {asks.map((a) => (
+            <li key={a.slug} className="grid md:grid-cols-[180px,1.2fr,1fr] gap-x-10 gap-y-3 md:items-baseline py-7 md:py-8 border-t border-dark/15">
+              <Link to={`/work/${a.slug}`} className="justify-self-start font-bold text-base md:text-[17px] underline underline-offset-4 decoration-dark/25 decoration-2 hover:decoration-dark">{a.client}</Link>
+              <p className="font-outfit font-medium text-dark text-xl md:text-[23px] leading-snug tracking-[-0.03em]">{a.ask}</p>
+              <p className="text-dark/75 text-base md:text-[17px] leading-normal">{a.shipped}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

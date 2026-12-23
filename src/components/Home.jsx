@@ -1,29 +1,29 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Hero from './Hero';
-import Reel from './Reel';
 import FeaturedWork from './FeaturedWork';
 import ClientAsks from './ClientAsks';
 import ServicesTeaser from './ServicesTeaser';
+import Process from './Process';
 import AboutTeaser from './AboutTeaser';
 import Connect from './Connect';
 
 /* Sections that used to be on this page. Old shared links still land right. */
 const moved = { '#experience': '/about#experience', '#skills': '/about#skills', '#faq': '/services#faq' };
 
-/* Proof first: what I make, then what clients asked for, then what you can
-   order. Detail lives on /work, /services and /about. */
+/* Proof first: the work, what you can order, how it goes, what clients
+   asked for, then one short form. Detail lives on /work, /services and /about. */
 export default function Home() {
   const { hash } = useLocation();
   const navigate = useNavigate();
   useEffect(() => { if (moved[hash]) navigate(moved[hash], { replace: true }); }, [hash, navigate]);
   return (
-    <div className="bg-dark overflow-x-clip">
+    <div className="bg-paper overflow-x-clip">
       <Hero />
-      <Reel />
       <FeaturedWork />
-      <ClientAsks />
       <ServicesTeaser />
+      <Process />
+      <ClientAsks />
       <AboutTeaser />
       <Connect />
     </div>

@@ -108,7 +108,7 @@ export default function CaseStudy() {
           </div>
         </div>
         {/* The screenshot sits half on black, half on white */}
-        <div className="bg-[linear-gradient(to_bottom,#0C0D09_55%,#EDEFE2_55%)]">
+        <div className="bg-[linear-gradient(to_bottom,#15180C_55%,#EDEFE2_55%)]">
           <div className="max_padd_container">
             <div className="rounded-3xl md:rounded-5xl overflow-hidden border border-white/15 shadow-2xl bg-dark">
               {p.video ? (

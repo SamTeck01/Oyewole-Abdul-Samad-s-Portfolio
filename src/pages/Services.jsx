@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
+import { HugeiconsIcon } from '@hugeicons/react';
 import FAQ from '../components/FAQ';
+import Process from '../components/Process';
 import Connect from '../components/Connect';
 import { Button, Reveal } from '../components/ui';
-import { services, steps, whatsapp } from '../data/services';
+import { services, whatsapp } from '../data/services';
 import { bySlug } from '../data/projects';
 
 export default function Services() {
@@ -23,6 +25,7 @@ export default function Services() {
         <div className="max_padd_container">
           {services.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-20 py-20 md:py-32 border-b-2 border-dark/10 last:border-0">
+              <HugeiconsIcon icon={s.icon} size={120} strokeWidth={1} className="-ml-1.5 mb-6 md:mb-8 w-[88px] h-[88px] md:w-[120px] md:h-[120px]" />
               <h2 id={`${s.id}-title`} className="font-black tracking-[-0.02em] leading-[1.06] text-[36px] md:text-[56px] mb-8 md:mb-12">{s.title}</h2>
               <div className="grid lg:grid-cols-12 gap-x-12 gap-y-10">
                 <div className="lg:col-span-7">
@@ -48,19 +51,7 @@ export default function Services() {
         </div>
       </div>
 
-      <section className="bg-accent text-dark py-20 md:py-32">
-        <div className="max_padd_container">
-          <h2 className="font-black tracking-[-0.02em] leading-[1.06] text-[36px] md:text-[56px] mb-12 md:mb-20">How it goes</h2>
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-            {steps.map(([title, text], i) => (
-              <li key={title} className="border-t-[3px] border-dark pt-5">
-                <h3 className="font-black text-2xl tracking-[-0.02em]">{i + 1}. {title}</h3>
-                <p className="mt-3 text-dark text-lg">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Process />
       <FAQ />
       <Connect />
     </div>

@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: "#0C0D09",
+        dark: "#15180C",
         accent: "#CDD74E", // sleeve green
         paper: "#EDEFE2", // pale sage cloth
         // Accent dark enough for small text on paper
@@ -20,11 +20,11 @@ export default {
         },
       },
       fontFamily: {
-        outfit: ["Melodrama", "Georgia", "serif"],
-        inter: ["General Sans", "Arial", "sans-serif"],
+        outfit: ["Zalando Sans SemiExpanded", "Zalando Sans", "Arial", "sans-serif"],
+        inter: ["Zalando Sans", "Arial", "sans-serif"],
       },
       fontWeight: {
-        black: "700",
+        black: "600",
         extrabold: "600",
         bold: "600",
         semibold: "600",

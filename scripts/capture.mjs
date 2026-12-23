@@ -6,7 +6,7 @@
  *   npm i -D playwright-core
  *   npx playwright install chromium     # ~200MB, needs a stable connection
  *   node scripts/capture.mjs            # everything in TARGETS
- *   node scripts/capture.mjs luxor      # just one
+ *   node scripts/capture.mjs vemu       # just one
  *
  * Then import the PNGs in Projects.jsx and fill in that project's shots array.
  *
@@ -29,7 +29,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(here, "../src/assets/projects");
 
 const TARGETS = [
-  { name: "luxor", url: "https://samteck-demo-websites.vercel.app/demos/luxor" },
   { name: "bq", url: "https://bq-cuisine-samteck.vercel.app" },
 ];
 

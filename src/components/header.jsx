@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
-  SentIcon,
   WhatsappIcon,
   Menu01Icon,
   Cancel01Icon
@@ -35,10 +34,10 @@ export default function Header() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-1 group">
           <motion.span
-            className={`block text-[14px] min-[360px]:text-[16px] md:text-[22px] font-black tracking-wide ${light ? 'text-dark' : 'text-white'}`}
+            className={`block text-[17px] min-[360px]:text-lg md:text-[22px] font-outfit font-black tracking-[-0.03em] ${light ? 'text-dark' : 'text-white'}`}
             whileHover={{ y: -1 }}
           >
-            ABDULSAMAD<span className={light ? 'text-moss' : 'text-accent'}>.</span>
+            Abdul Samad
           </motion.span>
         </Link>
 
@@ -51,11 +50,8 @@ export default function Header() {
           <a href={whatsapp("Hi Abdul Samad, I'd like to talk about a project.")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="md:hidden inline-flex items-center gap-2 h-11 px-4 rounded-full bg-accent text-dark font-black text-sm">
             <HugeiconsIcon icon={WhatsappIcon} size={20} color="currentColor" strokeWidth={2.4} /> Chat
           </a>
-          <Link to={contact} className="group hidden md:inline-flex items-center gap-3 h-[52px] pl-2 pr-6 rounded-full bg-accent text-dark font-black text-base hover:bg-white transition-colors duration-300">
-            <span className="w-9 h-9 rounded-full bg-dark flexCenter transition-transform group-hover:rotate-12">
-              <HugeiconsIcon icon={SentIcon} size={18} color="#CDD74E" strokeWidth={2.5} />
-            </span>
-            Say hello
+          <Link to={contact} className={`hidden md:inline-flex items-center h-[52px] px-7 rounded-full font-black text-base transition-colors duration-300 ${light ? 'bg-dark text-white hover:bg-accent hover:text-dark' : 'bg-accent text-dark hover:bg-white'}`}>
+            Start a project
           </Link>
 
           {/* Mobile Menu Toggle */}

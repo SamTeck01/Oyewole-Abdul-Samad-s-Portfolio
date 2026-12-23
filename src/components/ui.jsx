@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 
-export const bigTitle = 'font-black tracking-[-0.02em] leading-[1.06] text-[32px] md:text-[48px] xl:text-[56px]';
+export const bigTitle = 'font-black leading-[1.08] text-[32px] md:text-[44px] xl:text-[52px]';
 
 export function Reveal({ children, className = '', delay = 0 }) {
   return (
